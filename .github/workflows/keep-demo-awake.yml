@@ -1,0 +1,24 @@
+# Free Hugging Face Spaces go to sleep after 48 h without visitors.
+# Visiting the app every 12 h keeps the image-captioning demo awake for the portfolio.
+name: Keep captioning demo awake
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"   # 00:17 and 12:17 UTC
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wake / keep alive the Hugging Face Space
+        run: |
+          url="https://amin-en-image-captioning-coco.hf.space/config"
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$url" || true)
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "Space did not answer in time"; exit 1

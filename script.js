@@ -91,6 +91,43 @@
   };
   placeToday();
   window.addEventListener("resize", placeToday, { passive: true });
+
+  /* gantt scrubber: point at the chart to see what was happening on that date */
+  const scrub = $(".gantt__scrub");
+  const scrubLab = $("span", scrub);
+  const gRows = $$(".g", gantt);
+  const roleCards = $$(".role[data-r]");
+  const endScrub = () => {
+    gantt.classList.remove("is-scrub");
+    gRows.forEach((r) => r.classList.remove("hit"));
+    roleCards.forEach((c) => c.classList.remove("is-lit"));
+  };
+  const moveScrub = (e) => {
+    const tracks = $$(".g__track", gantt);
+    const g = gantt.getBoundingClientRect();
+    const f = tracks[0].getBoundingClientRect();
+    const l = tracks[tracks.length - 1].getBoundingClientRect();
+    const fr = (e.clientX - f.left) / f.width;
+    if (fr < 0 || fr > 1 || e.clientY < f.top - 30 || e.clientY > l.bottom + 30) return endScrub();
+    const t = T0 + fr * (T1 - T0);
+    gantt.classList.add("is-scrub");
+    scrub.style.left = e.clientX - g.left + "px";
+    scrub.style.top = f.top - g.top - 6 + "px";
+    scrub.style.height = l.bottom - f.top + 12 + "px";
+    const it = document.documentElement.lang === "it";
+    scrubLab.textContent = new Intl.DateTimeFormat(it ? "it-IT" : "en-GB", { month: "short", year: "numeric" }).format(t);
+    const lit = new Set();
+    gRows.forEach((r) => {
+      const on = t >= toT(r.dataset.s) && t <= toT(r.dataset.e);
+      r.classList.toggle("hit", on);
+      if (on && r.dataset.r) lit.add(r.dataset.r);
+    });
+    roleCards.forEach((c) => c.classList.toggle("is-lit", lit.has(c.dataset.r)));
+  };
+  gantt.addEventListener("pointermove", moveScrub, { passive: true });
+  gantt.addEventListener("pointerdown", moveScrub);
+  gantt.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && endScrub());
+  document.addEventListener("pointerdown", (e) => { if (!gantt.contains(e.target)) endScrub(); });
   document.fonts?.ready.then(placeToday);
 
   /* ---------- reveal + stagger ---------- */
@@ -183,6 +220,19 @@
     }
     clearTimeout(tt);
     tt = setTimeout(() => { toast.textContent = ""; copy.textContent = document.documentElement.lang === "it" ? "copia" : "copy"; }, 3200);
+  });
+
+  /* Jupyter habit: Shift+Enter runs (jumps to) the next cell */
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    e.preventDefault();
+    const line = window.scrollY + 64 + 24;
+    const next = cells.find((c) => c.getBoundingClientRect().top + window.scrollY > line);
+    if (!next) { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); return; }
+    next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    next.classList.remove("flash"); void next.offsetWidth; next.classList.add("flash");
+    if (!reduce) runCell(next);
   });
 
   $("#yr").textContent = new Date().getFullYear();

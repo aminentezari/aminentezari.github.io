@@ -4,6 +4,31 @@
 (() => {
   const IT = {
  "Milan": "Milano",
+ "Try the model on your own image": "Prova il modello con una tua immagine",
+ "<b>Drop an image</b> or click to choose one": "<b>Trascina un'immagine</b> o clicca per sceglierla",
+ "Run the model": "Esegui il modello",
+ "or use my photo": "oppure usa la mia foto",
+ "Runs on my Hugging Face Space (free CPU). Your image is sent there only to be captioned.": "Gira sul mio Space Hugging Face (CPU gratuita). La tua immagine viene inviata lì solo per generare la didascalia.",
+ "You can check 200 of these 1,000 orders. Which ones?": "Puoi controllare 200 di questi 1.000 ordini. Quali scegli?",
+ "random 20%": "20% a caso",
+ "model's top 20%": "top 20% del modello",
+ "<i class=\"lg lg--bad\"></i>bad review, missed": "<i class=\"lg lg--bad\"></i>recensione negativa, persa",
+ "<i class=\"lg lg--hit\"></i>bad review, caught": "<i class=\"lg lg--hit\"></i>recensione negativa, intercettata",
+ "<i class=\"lg lg--chk\"></i>checked": "<i class=\"lg lg--chk\"></i>controllato",
+ "1 dot ≈ 31 test orders · rates measured on 31,064 unseen orders": "1 punto ≈ 31 ordini di test · tassi misurati su 31.064 ordini mai visti",
+ "<i aria-hidden=\"true\"></i>16 GB laptop RAM": "<i aria-hidden=\"true\"></i>RAM di un portatile da 16 GB",
+ "Drag to see why O(n²) hurts": "Trascina per vedere perché O(n²) pesa",
+ "one n × n distance matrix": "una matrice di distanze n × n",
+ "n values (linear)": "n valori (lineare)",
+ "try it · density-based clustering (DBSCAN) · runs in your browser": "prova · clustering basato sulla densità (DBSCAN) · gira nel tuo browser",
+ "Make some clusters, and some noise.": "Crea dei cluster, e un po' di rumore.",
+ "Click on the canvas to drop a group of points, or drag to paint. A point with enough neighbours inside the radius ε grows a cluster; points left alone stay noise. Clusterings like this one, noise included, are exactly what DISCO scores.": "Clicca sul canvas per aggiungere un gruppo di punti, oppure trascina per disegnare. Un punto con abbastanza vicini entro il raggio ε fa crescere un cluster; i punti isolati restano rumore. Clustering come questo, rumore incluso, sono proprio ciò che DISCO valuta.",
+ "radius ε": "raggio ε",
+ "min points": "punti min.",
+ "new data": "nuovi dati",
+ "clear": "svuota",
+ "↔ point at the chart to travel in time": "↔ passa sul grafico per viaggiare nel tempo",
+ "run the next cell": "esegui la cella successiva",
  "Skip to content": "Vai al contenuto",
  "About": "Chi sono",
  "Work": "Progetti",
@@ -186,7 +211,7 @@
   function setLang(lang) {
     if (lang === "it" && !swapped.length) {
       document.querySelectorAll("body *:not(script):not(style)").forEach((el) => {
-        if (el.closest("svg")) return;
+        if (el.closest("svg") || el.closest("[data-dyn]")) return;
         const v = IT[norm(el.innerHTML)];
         if (v === undefined) return;
         el.__en = el.innerHTML;
@@ -208,6 +233,7 @@
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     try { localStorage.setItem("lang", lang); } catch {}
     window.dispatchEvent(new Event("resize")); // re-place the Gantt "today" line
+    window.dispatchEvent(new Event("langchange")); // re-render live widgets
   }
 
   const fromUrl = new URLSearchParams(location.search).get("lang");

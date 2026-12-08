@@ -5,9 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Amin Entezari · Data Scientist, Milan</title>
   <meta name="description" content="Amin Entezari: MSc Data Science student at the University of Milano-Bicocca. Data analysis, machine learning and deep learning, from data cleaning to results people can use. Open to internships and junior roles." />
+  <link rel="canonical" href="https://aminentezari.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Amin Entezari" />
+  <meta property="og:url" content="https://aminentezari.github.io/" />
   <meta property="og:title" content="Amin Entezari · Data Scientist, Milan" />
-  <meta property="og:description" content="I turn data into clear answers. Python, R, SQL, Power BI, ML & deep learning." />
-  <meta property="og:image" content="assets/amin.jpg" />
+  <meta property="og:description" content="MSc Data Science at Milano-Bicocca. Analytics, machine learning and deep learning projects, an arXiv preprint and an R package on CRAN." />
+  <meta property="og:image" content="https://aminentezari.github.io/assets/og.jpg" />
+  <meta property="og:image:secure_url" content="https://aminentezari.github.io/assets/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Amin Entezari, Data Scientist in Milan: I turn data into clear answers." />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Amin Entezari · Data Scientist, Milan" />
+  <meta name="twitter:description" content="MSc Data Science at Milano-Bicocca. Analytics, ML and deep learning projects, an arXiv preprint and an R package on CRAN." />
+  <meta name="twitter:image" content="https://aminentezari.github.io/assets/og.jpg" />
   <meta name="theme-color" content="#2146D0" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232146D0'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-size='15' font-weight='700' fill='%23F3EEE3'>[a]</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,6 +73,7 @@
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__field" aria-hidden="true"></canvas>
       <div class="hero__in wrap">
         <div class="hero__text">
           <p class="hero__import mono">In [0]: <span class="kw">from</span> milan <span class="kw">import</span> amin</p>
@@ -90,7 +106,7 @@
           </div>
           <figcaption class="shot__cap mono">
             <span class="dim">&gt;&gt;&gt; caption(photo)</span>
-            <span class="shot__out" id="caption" data-text="'a smiling man in a cap and glasses looking out over a river'">'a smiling man in a cap and glasses looking out over a river'</span>
+            <span class="shot__out" id="caption" data-text="'a man wearing a hat and glasses standing in front of a body of water'">'a man wearing a hat and glasses standing in front of a body of water'</span>
           </figcaption>
         </figure>
       </div>
@@ -252,9 +268,20 @@
                 End-to-end analysis of ~99,000 orders from the Olist Brazilian marketplace (2016–2018): SQL modelling in PostgreSQL,
                 EDA, customer segmentation, a <strong>bad-review prediction model</strong>, an Excel business case and a four-page Power BI dashboard.
               </p>
-              <div class="bars" role="img" aria-label="Bad review rate: 18.6 percent in the top 20 percent risk group, 6.3 percent in the rest">
-                <div class="bars__r"><span class="mono">top 20% risk · bad reviews</span><i style="--v:93%"></i><b>18.6%</b></div>
-                <div class="bars__r"><span class="mono">other 80% · bad reviews</span><i style="--v:31.5%"></i><b>6.3%</b></div>
+              <div class="triage">
+                <div class="triage__top">
+                  <p class="triage__q">You can check 200 of these 1,000 orders. Which ones?</p>
+                  <div class="seg" role="group" aria-label="Which orders to check">
+                    <button type="button" class="seg__b" data-mode="random" aria-pressed="true">random 20%</button>
+                    <button type="button" class="seg__b" data-mode="model" aria-pressed="false">model's top 20%</button>
+                  </div>
+                </div>
+                <div class="triage__grid" role="img"></div>
+                <div class="triage__foot">
+                  <p class="triage__legend mono"><span><i class="lg lg--bad"></i>bad review, missed</span><span><i class="lg lg--hit"></i>bad review, caught</span><span><i class="lg lg--chk"></i>checked</span></p>
+                  <p class="triage__out" data-dyn aria-live="polite"></p>
+                </div>
+                <p class="triage__note mono">1 dot ≈ 31 test orders · rates measured on 31,064 unseen orders</p>
               </div>
               <p class="row__take mono">↳ checking only the riskiest 20% of orders catches 42.5% of bad reviews, tested on 31,064 unseen orders</p>
               <p>
@@ -286,9 +313,37 @@
                 <div class="bars__r"><span class="mono">EffNetV2 + Transformer</span><i style="--v:18.8%"></i><b>9.4</b></div>
               </div>
               <p class="row__take mono">↳ fine-tuning a pretrained model scored ~4× higher while training 16× fewer parameters</p>
-              <!-- TODO: put your Hugging Face Space URL in the "Live demo" link -->
+              <div class="capdemo" id="capdemo">
+                <div class="capdemo__head">
+                  <p class="capdemo__t">Try the model on your own image</p>
+                  <p class="capdemo__status mono" id="cap-status" data-dyn></p>
+                </div>
+                <div class="capdemo__grid">
+                  <label class="drop" id="cap-drop">
+                    <input type="file" id="cap-file" accept="image/*" class="sr-only" />
+                    <img id="cap-prev" alt="" hidden />
+                    <span class="drop__empty" id="cap-empty"><b>Drop an image</b> or click to choose one</span>
+                  </label>
+                  <div class="capdemo__side">
+                    <div class="seg seg--cap" role="group" aria-label="Model">
+                      <button type="button" class="seg__b" data-m="blip" aria-pressed="true">BLIP + LoRA · 36.5</button>
+                      <button type="button" class="seg__b" data-m="custom" aria-pressed="false">EffNetV2 · 9.4</button>
+                    </div>
+                    <div class="capdemo__btns">
+                      <button type="button" class="runbtn" id="cap-run" disabled data-dyn>Run the model</button>
+                      <button type="button" class="linkbtn mono" id="cap-sample">or use my photo</button>
+                    </div>
+                    <div class="capout" aria-live="polite">
+                      <p class="capout__p mono">&gt;&gt;&gt; caption(image)</p>
+                      <p class="capout__text" id="cap-text" data-dyn></p>
+                      <p class="capout__meta mono" id="cap-meta" data-dyn></p>
+                    </div>
+                  </div>
+                </div>
+                <p class="capdemo__note mono">Runs on my Hugging Face Space (free CPU). Your image is sent there only to be captioned.</p>
+              </div>
               <div class="row__links">
-                <a class="arrow" href="https://huggingface.co/spaces" target="_blank" rel="noopener">Live demo</a>
+                <a class="arrow" href="https://huggingface.co/spaces/amin-en/image-captioning-coco" target="_blank" rel="noopener">Live demo</a>
                 <a class="arrow" href="https://github.com/aminentezari/image-captioning-coco2014" target="_blank" rel="noopener">Code</a>
               </div>
             </div>
@@ -465,6 +520,17 @@
                     memory becomes <strong>linear in n</strong>, and the method ships in discoCVI 0.2.0 on CRAN.
                   </p>
                   <p class="mem mono" aria-label="Memory complexity reduced from n squared to n">memory <span class="mem__old">O(n²)</span><i>→</i><span class="mem__new">O(n)</span></p>
+                  <div class="memcalc">
+                    <div class="memcalc__top">
+                      <label class="mono" for="mem-n">Drag to see why O(n²) hurts</label>
+                      <output class="memcalc__n mono" id="mem-nv" for="mem-n" data-dyn></output>
+                    </div>
+                    <input type="range" id="mem-n" min="0" max="1000" value="620" />
+                    <div class="mb mb--sq"><span class="mono">one n × n distance matrix</span><span class="mb__t"><i></i><em class="mb__ram" aria-hidden="true"></em></span><b id="mem-sq" data-dyn></b></div>
+                    <div class="mb mb--lin"><span class="mono">n values (linear)</span><span class="mb__t"><i></i><em class="mb__ram" aria-hidden="true"></em></span><b id="mem-lin" data-dyn></b></div>
+                    <p class="memcalc__key mono"><i aria-hidden="true"></i>16 GB laptop RAM</p>
+                    <p class="memcalc__warn mono" id="mem-warn" data-dyn aria-live="polite"></p>
+                  </div>
                   <p class="cite mono">Entezari A. (2026). arXiv:2611.25114 [cs.LG] · 12 pages, 4 figures</p>
                   <div class="row__links">
                     <a class="arrow arrow--light" href="https://arxiv.org/abs/2611.25114" target="_blank" rel="noopener">Read on arXiv</a>
@@ -477,6 +543,36 @@
                   <div><dt class="mono">100,000 points</dt><dd>~50<small>s</small></dd><span class="mono">under 200 MB of memory</span></div>
                   <div><dt class="mono">exactness</dt><dd>3·10<sup>−13</sup></dd><span class="mono">max gap to the Python reference</span></div>
                 </dl>
+              </div>
+            </article>
+
+            <article class="res__card res__card--wide play reveal">
+              <div class="play__grid">
+                <div class="play__text">
+                  <p class="eyebrow mono">try it · density-based clustering (DBSCAN) · runs in your browser</p>
+                  <h3>Make some clusters, and some noise.</h3>
+                  <p>Click on the canvas to drop a group of points, or drag to paint. A point with enough neighbours inside the radius ε grows a cluster; points left alone stay noise. Clusterings like this one, noise included, are exactly what DISCO scores.</p>
+                  <div class="ctl">
+                    <div class="ctl__r">
+                      <label class="mono" for="eps">radius ε</label>
+                      <input type="range" id="eps" min="12" max="60" value="26" />
+                      <output class="mono" id="eps-v" for="eps" data-dyn></output>
+                    </div>
+                    <div class="ctl__r">
+                      <label class="mono" for="minpts">min points</label>
+                      <input type="range" id="minpts" min="2" max="12" value="5" />
+                      <output class="mono" id="minpts-v" for="minpts" data-dyn></output>
+                    </div>
+                  </div>
+                  <div class="play__btns">
+                    <button type="button" class="pbtn" id="play-new">new data</button>
+                    <button type="button" class="pbtn" id="play-clear">clear</button>
+                  </div>
+                </div>
+                <div class="play__box">
+                  <canvas id="play" role="img" data-cursor="add"></canvas>
+                  <p class="play__stat mono" id="play-stat" data-dyn aria-live="polite"></p>
+                </div>
               </div>
             </article>
 
@@ -539,17 +635,17 @@
               <div class="g__track"><i class="g__bar"></i></div>
               <span class="g__when mono">2021 – 2025</span>
             </li>
-            <li class="g" data-s="2023-09" data-e="2024-05" data-k="work">
+            <li class="g" data-s="2023-09" data-e="2024-05" data-k="work" data-r="apple">
               <div class="g__label"><b>Student Developer</b><span>Apple Developer Academy · Naples</span></div>
               <div class="g__track"><i class="g__bar"></i></div>
               <span class="g__when mono">09/23 – 05/24</span>
             </li>
-            <li class="g" data-s="2024-07" data-e="2025-01" data-k="work">
+            <li class="g" data-s="2024-07" data-e="2025-01" data-k="work" data-r="kft">
               <div class="g__label"><b>Data Analysis Intern</b><span>KFT, Kavian Steel Trading · Tabriz</span></div>
               <div class="g__track"><i class="g__bar"></i></div>
               <span class="g__when mono">07/24 – 01/25</span>
             </li>
-            <li class="g" data-s="2025-09" data-e="2027-09" data-k="edu">
+            <li class="g" data-s="2025-09" data-e="2027-09" data-k="edu" data-r="msc">
               <div class="g__label"><b>MSc Data Science</b><span>Univ. of Milano-Bicocca · avg 28.5/30</span></div>
               <div class="g__track"><i class="g__bar"></i></div>
               <span class="g__when mono">09/25 – 09/27</span>
@@ -566,16 +662,18 @@
             </li>
           </ol>
           <div class="gantt__today" aria-hidden="true"><span class="mono">today</span></div>
+          <div class="gantt__scrub" aria-hidden="true" data-dyn><span class="mono"></span></div>
           <figcaption class="gantt__legend mono">
             <span><i class="k k--edu"></i>education</span>
             <span><i class="k k--work"></i>work</span>
             <span><i class="k k--res"></i>research</span>
             <span><i class="k k--plan"></i>planned</span>
+            <span class="gantt__hint">↔ point at the chart to travel in time</span>
           </figcaption>
         </figure>
 
         <div class="roles">
-          <article class="role reveal">
+          <article class="role reveal" data-r="kft">
             <p class="eyebrow mono">07/2024 – 01/2025 · Tabriz, Iran</p>
             <h3>Data Collection, Cleaning &amp; Analysis Intern</h3>
             <p class="role__org">KFT, Kavian Steel Trading</p>
@@ -587,7 +685,7 @@
               <li>Prepared dashboards and summaries for non-technical stakeholders.</li>
             </ul>
           </article>
-          <article class="role reveal">
+          <article class="role reveal" data-r="apple">
             <p class="eyebrow mono">09/2023 – 05/2024 · Naples, Italy</p>
             <h3>Student Developer</h3>
             <p class="role__org">Apple Developer Academy</p>
@@ -597,7 +695,7 @@
               <li>Worked with iterative code reviews, Git and GitHub.</li>
             </ul>
           </article>
-          <article class="role reveal">
+          <article class="role reveal" data-r="msc">
             <p class="eyebrow mono">09/2025 – 09/2027 (expected) · Milan</p>
             <h3>MSc Data Science</h3>
             <p class="role__org">University of Milano-Bicocca · avg 28.5/30</p>
@@ -673,11 +771,13 @@
 
   <footer class="foot wrap mono">
     <span>© <span id="yr">2026</span> Amin Entezari</span>
+    <span class="foot__keys"><kbd>⇧</kbd> + <kbd>↵</kbd> <span>run the next cell</span></span>
     <span class="dim">Kernel: handwritten HTML · CSS · JS <span class="idle">● idle</span></span>
     <a href="#top">↑ back to top</a>
   </footer>
 
   <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="interactive.js" defer></script>
 </body>
 </html>
