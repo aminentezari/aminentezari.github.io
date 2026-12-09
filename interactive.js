@@ -1,6 +1,5 @@
-/* Interactive layer: pointer, hero field, photo tilt, magnetic buttons,
-   Olist triage simulator, DISCO memory calculator, DBSCAN playground.
-   Every number shown comes from the projects themselves (or is computed, e.g. 8·n² bytes). */
+/* Interactive layer: detection-box pointer, Olist triage simulator,
+   DBSCAN playground, live image captioning (Hugging Face Space). */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -18,196 +17,102 @@
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 
-  /* ================= custom pointer ================= */
+  /* ================= pointer: an object-detection box =================
+     A small square follows the mouse; over anything interactive, corner
+     brackets lock onto the element and label it, like a detector would. */
   if (fine && !reduce) {
     const root = document.documentElement;
-    const cur = document.createElement("div");
-    cur.className = "cur is-hidden";
-    cur.innerHTML = '<i class="cur__dot"></i><i class="cur__ring"></i>';
-    const lab = document.createElement("div");
-    lab.className = "cur__lab";
-    [cur, lab].forEach((el) => { el.setAttribute("aria-hidden", "true"); el.dataset.dyn = ""; });
-    document.body.append(cur, lab);
-    root.classList.add("has-cur");
-    const dot = cur.firstChild;
-    const ring = cur.lastChild;
+    const dot = document.createElement("div");
+    dot.className = "ptr hide";
+    const box = document.createElement("div");
+    box.className = "ptr-box";
+    box.innerHTML = "<i></i><i></i><i></i><i></i><b></b>";
+    [dot, box].forEach((el) => { el.setAttribute("aria-hidden", "true"); el.dataset.dyn = ""; });
+    document.body.append(dot, box);
+    root.classList.add("has-ptr");
+    const tag = box.querySelector("b");
 
-    const SEL = 'a, button, summary, input[type="range"], #play, .g__track, [data-cursor]';
+    const SEL = 'a, button, summary, label.drop, input[type="range"], [data-cursor], .mx thead th[data-j], .mx tbody th';
     const labelFor = (el) => {
-      if (!el) return ["", ""];
-      if (el.matches("#play")) return [tr("click · drag to paint", "clicca · trascina per disegnare"), "cross"];
-      if (el.matches(".g__track")) return ["", "cross"];
-      if (el.matches('input[type="range"]')) return [tr("← drag →", "← trascina →"), ""];
-      if (el.matches("summary")) return [el.parentElement.open ? tr("close", "chiudi") : tr("expand", "espandi"), "link"];
-      if (el.matches("#copy")) return [tr("copy email", "copia email"), "link"];
-      if (el.matches(".chip")) return [tr("filter", "filtra"), "link"];
-      if (el.matches(".seg__b")) return [tr("compare", "confronta"), "link"];
-      if (el.matches("a[download]")) return [tr("download ↓", "scarica ↓"), "link"];
-      if (el.matches('a[href^="mailto:"]')) return [tr("write to me", "scrivimi"), "link"];
-      if (el.matches('a[href="#top"]')) return ["↑", "link"];
-      if (el.matches('a[href^="#"]')) return [tr("jump ↓", "vai ↓"), "link"];
-      if (el.matches('a[target="_blank"]')) return [tr("open ↗", "apri ↗"), "link"];
-      return ["", "link"];
+      if (el.matches("#life")) return null;
+      if (el.matches("#play")) return null;
+      if (el.matches("#bench")) return null;
+      if (el.matches('input[type="range"]')) return tr("drag", "trascina");
+      if (el.matches("label.drop")) return tr("choose image", "scegli immagine");
+      if (el.matches("summary")) return el.parentElement.open ? tr("close", "chiudi") : tr("open", "apri");
+      if (el.matches("#copy")) return tr("copy email", "copia email");
+      if (el.matches(".tog, .seg__b")) return el.getAttribute("aria-pressed") === "true" ? tr("selected", "selezionato") : tr("select", "seleziona");
+      if (el.matches(".lang button")) return el.lang === "it" ? "italiano" : "english";
+      if (el.matches("a[download]")) return tr("download", "scarica");
+      if (el.matches('a[href^="mailto:"]')) return tr("write", "scrivi");
+      if (el.matches('a[href="#top"]')) return tr("top", "su");
+      if (el.matches('a[href^="#"]')) return tr("jump", "vai");
+      if (el.matches('a[target="_blank"]')) return tr("open ↗", "apri ↗");
+      if (el.matches(".mx tbody th")) return tr("where used", "dove usato");
+      if (el.matches(".mx thead th")) return tr("go to project", "vai al progetto");
+      if (el.matches(".runbtn")) return tr("run", "esegui");
+      return "";
+    };
+    // detection-style confidence: stable per element, between 0.90 and 0.99
+    const conf = new WeakMap();
+    const score = (el) => {
+      if (!conf.has(el)) conf.set(el, (0.9 + Math.random() * 0.09).toFixed(2));
+      return conf.get(el);
     };
 
-    let x = -100, y = -100, rx = x, ry = y, lx = x, ly = y, raf = 0, target = null;
-    const apply = () => {
-      const [text, mode] = labelFor(target);
-      cur.classList.toggle("is-link", mode === "link");
-      cur.classList.toggle("is-cross", mode === "cross");
-      if (text) lab.textContent = text;
-      lab.classList.toggle("on", !!text);
+    let x = -100, y = -100, target = null, raf = 0;
+    let bx = 0, by = 0, bw = 0, bh = 0, tx = 0, ty = 0, tw = 0, th = 0;
+    const PAD = 6;
+    const measure = () => {
+      if (!target) return;
+      const r = target.getBoundingClientRect();
+      tx = r.left - PAD; ty = r.top - PAD; tw = r.width + PAD * 2; th = r.height + PAD * 2;
     };
     const loop = () => {
-      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-      lx += (x - lx) * 0.28; ly += (y - ly) * 0.28;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      lab.style.setProperty("--x", lx + 22 + "px");
-      lab.style.setProperty("--y", ly + 18 + "px");
-      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.2 ? requestAnimationFrame(loop) : 0;
+      raf = 0;
+      measure();
+      const k = 0.3;
+      bx += (tx - bx) * k; by += (ty - by) * k; bw += (tw - bw) * k; bh += (th - bh) * k;
+      box.style.transform = `translate(${bx}px, ${by}px)`;
+      box.style.width = bw + "px"; box.style.height = bh + "px";
+      if (Math.abs(tx - bx) + Math.abs(ty - by) + Math.abs(tw - bw) + Math.abs(th - bh) > 0.5) raf = requestAnimationFrame(loop);
     };
-    const retarget = (el) => {
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    const setTarget = (el) => {
       const t = el ? el.closest(SEL) : null;
-      if (t !== target) { target = t; apply(); }
+      const dark = !!(el && el.closest(".contact"));
+      dot.classList.toggle("dark", dark);
+      box.classList.toggle("dark", dark);
+      const cross = !!(t && t.matches("[data-cursor]"));
+      dot.classList.toggle("cross", cross);
+      if (t === target) return;
+      const lab = t ? labelFor(t) : null;
+      if (!t || lab === null) {
+        target = null; box.classList.remove("on"); return;
+      }
+      const fresh = !box.classList.contains("on");
+      target = t;
+      tag.textContent = lab ? `${lab} ${score(t)}` : "";
+      measure();
+      if (fresh) { bx = tx + tw / 2; by = ty + th / 2; bw = 0; bh = 0; }
+      box.classList.add("on");
+      kick();
     };
+    const relabel = () => { if (target) { const l = labelFor(target); tag.textContent = l ? `${l} ${score(target)}` : ""; } };
     document.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
       x = e.clientX; y = e.clientY;
-      cur.classList.remove("is-hidden");
+      dot.classList.remove("hide"); box.classList.remove("hide");
       dot.style.transform = `translate(${x}px, ${y}px)`;
-      retarget(e.target);
-      if (!raf) raf = requestAnimationFrame(loop);
+      setTarget(e.target);
     }, { passive: true });
-    let sq = 0;
-    window.addEventListener("scroll", () => {
-      if (sq) return;
-      sq = requestAnimationFrame(() => { sq = 0; retarget(document.elementFromPoint(x, y)); });
-    }, { passive: true });
+    addEventListener("scroll", () => { setTarget(document.elementFromPoint(x, y)); if (target) kick(); }, { passive: true });
     document.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "touch") { cur.classList.add("is-hidden"); lab.classList.remove("on"); return; }
-      cur.classList.add("is-down");
+      if (e.pointerType === "touch") { dot.classList.add("hide"); box.classList.add("hide"); }
     });
-    document.addEventListener("pointerup", () => { cur.classList.remove("is-down"); requestAnimationFrame(apply); });
-    root.addEventListener("mouseleave", () => { cur.classList.add("is-hidden"); lab.classList.remove("on"); });
-    root.addEventListener("mouseenter", () => { cur.classList.remove("is-hidden"); apply(); });
-    onLang(apply);
-  }
-
-  /* ================= magnetic buttons ================= */
-  if (fine && !reduce) {
-    $$(".btn, .bar__cta, #copy, .pbtn").forEach((el) => {
-      el.classList.add("magnet");
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        el.classList.add("is-pull");
-        el.style.transform = `translate(${dx * 0.22}px, ${dy * 0.32}px)`;
-      });
-      el.addEventListener("pointerleave", () => { el.classList.remove("is-pull"); el.style.transform = ""; });
-    });
-  }
-
-  /* ================= hero: reactive dot field (k-nearest lines) ================= */
-  const hero = $(".hero");
-  const field = $(".hero__field");
-  if (hero && field && field.getContext) {
-    const ctx = field.getContext("2d");
-    hero.classList.add("has-field");
-    const GAP = 28, R = 150, K = 5;
-    let W = 0, H = 0, pts = [];
-    let px = -1e4, py = -1e4, tx = px, ty = py, s = 0, ts = 0, run = 0;
-
-    const draw = () => {
-      ctx.clearRect(0, 0, W, H);
-      const near = [];
-      ctx.fillStyle = "#f3eee3";
-      for (let i = 0; i < pts.length; i += 2) {
-        let x = pts[i], y = pts[i + 1];
-        const base = 0.16 * Math.max(0, 1 - y / (H * 0.95));
-        if (s > 0.002) {
-          const dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
-          if (d < R) {
-            const k = (1 - d / R) ** 2 * s;
-            x += (dx / (d || 1)) * k * 22;
-            y += (dy / (d || 1)) * k * 22;
-            near.push([d, x, y, k]);
-            continue;
-          }
-        }
-        if (base < 0.005) continue;
-        ctx.globalAlpha = base;
-        ctx.fillRect(x - 1, y - 1, 2, 2);
-      }
-      if (!near.length) { ctx.globalAlpha = 1; return; }
-      near.sort((a, b) => a[0] - b[0]);
-      ctx.strokeStyle = "#ffc89a";
-      ctx.lineWidth = 1;
-      for (let i = 0; i < Math.min(K, near.length); i++) {
-        const [, x, y] = near[i];
-        ctx.globalAlpha = 0.55 * s;
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
-      }
-      for (let i = 0; i < near.length; i++) {
-        const [, x, y, k] = near[i];
-        ctx.globalAlpha = Math.min(1, 0.2 + k * 0.9);
-        ctx.fillStyle = i < K ? "#ffc89a" : "#f3eee3";
-        ctx.beginPath(); ctx.arc(x, y, 1 + k * 2.2 + (i < K ? 0.8 : 0), 0, 6.283); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    };
-    const size = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      W = hero.clientWidth; H = hero.clientHeight;
-      field.width = Math.round(W * dpr); field.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      pts = [];
-      for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP) pts.push(x, y);
-      draw();
-    };
-    const loop = () => {
-      px += (tx - px) * 0.18; py += (ty - py) * 0.18; s += (ts - s) * 0.1;
-      draw();
-      const busy = Math.abs(tx - px) > 0.3 || Math.abs(ty - py) > 0.3 || Math.abs(ts - s) > 0.004;
-      if (busy) run = requestAnimationFrame(loop);
-      else { run = 0; if (!ts) { s = 0; draw(); } }
-    };
-    const kick = () => { if (!run) run = requestAnimationFrame(loop); };
-    if (!reduce) {
-      hero.addEventListener("pointermove", (e) => {
-        if (e.pointerType === "touch") return;
-        const r = hero.getBoundingClientRect();
-        tx = e.clientX - r.left; ty = e.clientY - r.top;
-        if (s < 0.01) { px = tx; py = ty; }
-        ts = 1; kick();
-      }, { passive: true });
-      hero.addEventListener("pointerleave", () => { ts = 0; kick(); });
-    }
-    new ResizeObserver(size).observe(hero);
-  }
-
-  /* ================= hero photo: 3D tilt + parallax box ================= */
-  const shot = $(".shot");
-  if (fine && !reduce && shot) {
-    const frame = $(".shot__frame", shot);
-    const box = $(".shot__box", shot);
-    shot.addEventListener("pointermove", (e) => {
-      const r = frame.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      shot.classList.add("is-tilting");
-      frame.style.setProperty("--ry", nx * 12 + "deg");
-      frame.style.setProperty("--rx", -ny * 12 + "deg");
-      frame.style.setProperty("--gx", (nx + 0.5) * 100 + "%");
-      frame.style.setProperty("--gy", (ny + 0.5) * 100 + "%");
-      box.style.setProperty("--bx", nx * 14 + "px");
-      box.style.setProperty("--by", ny * 14 + "px");
-    });
-    shot.addEventListener("pointerleave", () => {
-      shot.classList.remove("is-tilting");
-      ["--rx", "--ry"].forEach((p) => frame.style.removeProperty(p));
-      ["--bx", "--by"].forEach((p) => box.style.removeProperty(p));
-    });
+    document.addEventListener("click", () => requestAnimationFrame(relabel));
+    root.addEventListener("mouseleave", () => { dot.classList.add("hide"); box.classList.add("hide"); });
+    onLang(relabel);
   }
 
   /* ================= Olist: which 20% would you check? =================
@@ -261,53 +166,13 @@
     render();
   }
 
-  /* ================= DISCO: O(n²) vs O(n) memory ================= */
-  const memIn = $("#mem-n");
-  if (memIn) {
-    const box = memIn.closest(".memcalc");
-    const nv = $("#mem-nv"), sqOut = $("#mem-sq"), linOut = $("#mem-lin"), warn = $("#mem-warn");
-    const [barSq, barLin] = $$(".mb__t i", box);
-    const LO = 3, HI = 11; // log10(bytes): 1 KB … 100 GB
-    const w = (b) => Math.max(1.5, ((Math.log10(b) - LO) / (HI - LO)) * 100);
-    const RAM = 16e9;
-    $$(".mb__ram", box).forEach((r) => r.style.setProperty("--ram", w(RAM) + "%"));
-    const nice = (n) => { const p = 10 ** (Math.floor(Math.log10(n)) - 1); return Math.round(n / p) * p; };
-    const bytes = (b) => {
-      const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0;
-      while (b >= 1000 && i < u.length - 1) { b /= 1000; i++; }
-      return nf(b, b < 10 && i > 0 ? 1 : 0) + " " + u[i];
-    };
-    const upd = () => {
-      const v = memIn.value / 1000;
-      const n = nice(500 * 200 ** v);
-      const bs = 8 * n * n, bl = 8 * n;
-      memIn.style.setProperty("--p", v * 100 + "%");
-      memIn.setAttribute("aria-valuetext", `n = ${nf(n)}`);
-      nv.textContent = "n = " + nf(n);
-      sqOut.textContent = bytes(bs);
-      linOut.textContent = bytes(bl);
-      barSq.style.setProperty("--w", w(bs) + "%");
-      barLin.style.setProperty("--w", w(bl) + "%");
-      const over = bs > RAM;
-      warn.classList.toggle("ok", !over);
-      warn.textContent = over
-        ? tr(`✕ The matrix alone no longer fits in a 16 GB laptop. Linear memory: ${bytes(bl)}.`,
-             `✕ La sola matrice non entra più in un portatile da 16 GB. Memoria lineare: ${bytes(bl)}.`)
-        : tr(`The matrix needs ${nf(n)}× more memory than n values.`,
-             `La matrice richiede ${nf(n)}× più memoria di n valori.`);
-    };
-    memIn.addEventListener("input", upd);
-    onLang(upd);
-    upd();
-  }
-
   /* ================= DBSCAN playground ================= */
   const pc = $("#play");
   if (pc && pc.getContext) {
     const ctx = pc.getContext("2d");
     const epsIn = $("#eps"), mpIn = $("#minpts");
     const epsV = $("#eps-v"), mpV = $("#minpts-v"), stat = $("#play-stat");
-    const COLORS = ["#a9bcff", "#ffc89a", "#5ee39a", "#ff9ec4", "#7fe0f0", "#f5e07a", "#c7a6ff", "#e0a26f"];
+    const COLORS = ["#2146d0", "#e0562b", "#16884f", "#b0307f", "#0d8a8c", "#b8860b", "#6a4fd0", "#8a5a2b"];
     const MAX = 900;
     const rnd = mulberry32(2611);
     const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * v); };
@@ -380,16 +245,16 @@
       if (hover) {
         hs = new Set(nbAt(hover.x, hover.y));
         ctx.beginPath(); ctx.arc(hover.x, hover.y, eps, 0, 6.283);
-        ctx.fillStyle = "rgba(243,238,227,.05)"; ctx.fill();
-        ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(243,238,227,.5)"; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
-        ctx.strokeStyle = "rgba(255,200,154,.45)";
+        ctx.fillStyle = "rgba(33,70,208,.05)"; ctx.fill();
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(17,18,20,.55)"; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = "rgba(33,70,208,.35)";
         for (const j of hs) { ctx.beginPath(); ctx.moveTo(hover.x, hover.y); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
       }
       for (let i = 0; i < P.length; i++) {
         const [x, y] = P[i];
         const on = hs && hs.has(i);
         if (lab[i] === -1) {
-          ctx.strokeStyle = on ? "#fff" : "rgba(243,238,227,.42)"; ctx.lineWidth = 1.3;
+          ctx.strokeStyle = on ? "#111214" : "rgba(17,18,20,.38)"; ctx.lineWidth = 1.3;
           const r = on ? 3.6 : 2.6;
           ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke();
           continue;
@@ -398,7 +263,7 @@
         ctx.beginPath(); ctx.arc(x, y, (core[i] ? 3.3 : 2.6) + (on ? 1.4 : 0), 0, 6.283);
         if (core[i]) { ctx.fillStyle = col; ctx.fill(); }
         else { ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke(); }
-        if (on) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke(); }
+        if (on) { ctx.strokeStyle = "#111214"; ctx.lineWidth = 1; ctx.stroke(); }
       }
     };
     const report = () => {
@@ -480,7 +345,6 @@
       custom: "custom_100k  |  100,000 samples  |  BLEU-4: 9.39  |  CIDEr: 0.85",
     };
     const DECODE = "beam_5   — explores 5 paths  [recommended]";
-    const row = cap.closest("details");
     const statusEl = $("#cap-status"), fileIn = $("#cap-file"), drop = $("#cap-drop");
     const prev = $("#cap-prev"), empty = $("#cap-empty"), runBtn = $("#cap-run");
     const textEl = $("#cap-text"), metaEl = $("#cap-meta");
@@ -529,7 +393,11 @@
       })().finally(() => { waking = null; });
       return waking;
     };
-    row.addEventListener("toggle", () => { if (row.open) check().then(() => { if (stage === "asleep") wake(); }); });
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      check().then(() => { if (stage === "asleep") wake(); });
+    }, { rootMargin: "300px 0px" }).observe(cap);
 
     // Downscale big photos before upload (faster, and phones send 12-MP images)
     const prep = async (file) => {
@@ -569,8 +437,8 @@
     const runLabel = () => { runBtn.textContent = tr("Run the model", "Esegui il modello"); };
     const fail = (msg) => {
       textEl.className = "capout__text is-err";
-      textEl.textContent = msg || tr("The model didn't answer. Try again in a moment, or use the Live demo link below.",
-                                     "Il modello non ha risposto. Riprova tra poco, oppure usa il link alla demo qui sotto.");
+      textEl.textContent = msg || tr("The model didn't answer. Try again in a moment, or open the Hugging Face Space link.",
+                                     "Il modello non ha risposto. Riprova tra poco, oppure apri il link allo Space su Hugging Face.");
     };
     const typeOut = (str) => {
       textEl.className = "capout__text" + (reduce ? "" : " typing");

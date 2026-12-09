@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Amin Entezari · Data Scientist, Milan</title>
-  <meta name="description" content="Amin Entezari: MSc Data Science student at the University of Milano-Bicocca. Data analysis, machine learning and deep learning, from data cleaning to results people can use. Open to internships and junior roles." />
+  <meta name="description" content="Amin Entezari: Data Scientist and Data Analyst in Milan. MSc Data Science at Milano-Bicocca, co-author of the discoCVI R package on CRAN. Supply chain, e-commerce, deep learning and clustering research, with interactive results." />
   <link rel="canonical" href="https://aminentezari.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Amin Entezari" />
@@ -16,764 +16,588 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Amin Entezari, Data Scientist in Milan: I turn data into clear answers." />
+  <meta property="og:image:alt" content="Amin Entezari, Data Scientist in Milan" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:locale:alternate" content="it_IT" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Amin Entezari · Data Scientist, Milan" />
   <meta name="twitter:description" content="MSc Data Science at Milano-Bicocca. Analytics, ML and deep learning projects, an arXiv preprint and an R package on CRAN." />
   <meta name="twitter:image" content="https://aminentezari.github.io/assets/og.jpg" />
-  <meta name="theme-color" content="#2146D0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232146D0'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-size='15' font-weight='700' fill='%23F3EEE3'>[a]</text></svg>" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111'/><text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23fff'>A</text><rect x='22' y='20' width='4' height='4' fill='%232146D0'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i="skip">Skip to content</a>
 
-  <!-- ================= TOP BAR ================= -->
-  <header class="bar" id="top">
-    <div class="bar__in wrap">
-      <a class="bar__brand" href="#top" aria-label="Amin Entezari, back to top">
-        <span class="bar__mono" aria-hidden="true">[a]</span>
-        <span class="bar__file mono">amin_entezari<span class="dim">.ipynb</span></span>
-      </a>
-      <nav class="bar__nav" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#research">Research</a>
-        <a href="#timeline">Timeline</a>
-        <a href="#skills">Skills</a>
+  <!-- ============ TOP BAR ============ -->
+  <header class="top" id="top">
+    <div class="top__in wrap">
+      <a class="top__name" href="#top" aria-label="Amin Entezari, back to top">Amin Entezari</a>
+      <nav class="top__nav" aria-label="Sections">
+        <a href="#work"><span class="sn">§1</span> <span data-i="nav.work">Work</span></a>
+        <a href="#research"><span class="sn">§2</span> <span data-i="nav.research">Research</span></a>
+        <a href="#projects"><span class="sn">§3</span> <span data-i="nav.projects">Projects</span></a>
+        <a href="#path"><span class="sn">§4</span> <span data-i="nav.path">Experience</span></a>
+        <a href="#toolkit"><span class="sn">§5</span> <span data-i="nav.toolkit">Toolkit</span></a>
       </nav>
-      <div class="bar__right">
+      <div class="top__r">
+        <span class="top__clock mono" aria-label="Local time in Milan"><span data-i="milan">Milan</span> <time id="clock">--:--</time></span>
         <div class="lang" role="group" aria-label="Language / Lingua">
           <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
           <button type="button" data-lang="it" aria-pressed="false" lang="it" title="Italiano">IT</button>
         </div>
-        <span class="bar__clock mono" aria-label="Local time in Milan"><span class="kernel" aria-hidden="true"></span><span>Milan</span> <time id="clock">--:--</time></span>
-        <a class="bar__cta" href="#contact">Contact</a>
-        <button class="bar__burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
+        <a class="top__cta" href="#contact" data-i="nav.contact">Contact</a>
+        <button class="top__menu" id="menu" type="button" aria-expanded="false" aria-controls="drawer"><span data-i="menu">Menu</span></button>
       </div>
     </div>
-    <nav class="drawer" id="drawer" aria-label="Mobile" hidden>
-      <a href="#about"><span class="mono">01</span>About</a>
-      <a href="#work"><span class="mono">02</span>Work</a>
-      <a href="#research"><span class="mono">03</span>Research</a>
-      <a href="#timeline"><span class="mono">04</span>Timeline</a>
-      <a href="#skills"><span class="mono">05</span>Skills</a>
-      <a href="#contact"><span class="mono">06</span>Contact</a>
+    <div class="top__prog" aria-hidden="true"><i id="prog"></i></div>
+    <nav class="drawer wrap" id="drawer" aria-label="Sections (mobile)" hidden>
+      <a href="#work"><span class="sn">§1</span><span data-i="nav.work">Work</span></a>
+      <a href="#research"><span class="sn">§2</span><span data-i="nav.research">Research</span></a>
+      <a href="#projects"><span class="sn">§3</span><span data-i="nav.projects">Projects</span></a>
+      <a href="#path"><span class="sn">§4</span><span data-i="nav.path">Experience</span></a>
+      <a href="#toolkit"><span class="sn">§5</span><span data-i="nav.toolkit">Toolkit</span></a>
+      <a href="#contact"><span class="sn">§6</span><span data-i="nav.contact">Contact</span></a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas class="hero__field" aria-hidden="true"></canvas>
-      <div class="hero__in wrap">
-        <div class="hero__text">
-          <p class="hero__import mono">In [0]: <span class="kw">from</span> milan <span class="kw">import</span> amin</p>
-          <h1 class="hero__name" id="hero-title">
-            <span class="line"><span>Amin</span></span>
-            <span class="line"><span>Entezari</span></span>
-          </h1>
-          <p class="hero__claim">I turn data into <mark>clear answers.</mark></p>
-          <p class="hero__sub">
-            Data Science MSc student at the University of Milano-Bicocca. I take data from messy to modelled
-            to something people can decide with, using Python, R, SQL, Power BI, machine learning and deep learning.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--cream" href="#work">See the work
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            </a>
-            <a class="btn btn--line" href="cv.pdf" download="Amin_Entezari_CV.pdf">Download CV
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-            </a>
+    <!-- ============ INTRO ============ -->
+    <section class="intro wrap" aria-labelledby="name">
+      <div class="intro__grid">
+        <div class="intro__main">
+          <p class="kicker mono" data-i="kicker">Data Scientist / Data Analyst · Milan, Italy</p>
+          <h1 class="intro__name" id="name"><span class="ln"><span>Amin</span></span> <span class="ln"><span>Entezari</span></span></h1>
+          <p class="lede" data-i="lede">I find the real question inside messy data, answer it with the simplest model that works, and explain the result so people can act on it.</p>
+
+          <div class="abstract">
+            <p class="abstract__h mono" data-i="abstract.h">Abstract</p>
+            <p data-i="abstract">MSc Data Science student at the University of Milano-Bicocca (average 28.5/30), with a Bachelor's in Data Analytics (Statistics). Co-author and maintainer of <a href="#research">discoCVI</a>, an R package on CRAN, and research collaborator with Prof. Davide Chicco (University of Toronto) on green computing. <strong>Available now</strong> for internships (stage), part-time and full-time junior roles.</p>
+            <p class="kw"><span class="mono" data-i="kw">Keywords</span> SQL · Python · R · Excel · Power BI · scikit-learn · PyTorch</p>
           </div>
-          <p class="hero__status mono"><span class="pulse" aria-hidden="true"></span>Open to curricular internships &amp; junior roles · Data Analyst · Data Scientist · ML Engineer</p>
+
+          <div class="intro__act">
+            <a class="btn btn--ink" href="#work"><span data-i="cta.work">Read the work</span> <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--line" href="cv.pdf" download="Amin_Entezari_CV.pdf"><span data-i="cta.cv">Download CV</span> <span class="mono dim">PDF</span></a>
+          </div>
         </div>
 
-        <figure class="shot">
-          <div class="shot__frame">
-            <img src="assets/amin.jpg" width="640" height="640" alt="Amin Entezari smiling, wearing a cap and glasses, with a river and city behind him" fetchpriority="high" />
-            <div class="shot__box" aria-hidden="true"><span class="shot__tag mono">person · 0.98</span></div>
-            <span class="shot__corner shot__corner--tl" aria-hidden="true"></span>
-            <span class="shot__corner shot__corner--br" aria-hidden="true"></span>
+        <figure class="portrait">
+          <div class="portrait__img">
+            <img src="assets/amin.jpg" width="640" height="640" alt="Amin Entezari, wearing a cap and glasses, with a river behind him" data-ia="portrait.alt" fetchpriority="high" />
+            <span class="det" aria-hidden="true"><span class="det__tag mono">person 0.98</span></span>
           </div>
-          <figcaption class="shot__cap mono">
-            <span class="dim">&gt;&gt;&gt; caption(photo)</span>
-            <span class="shot__out" id="caption" data-text="'a man wearing a hat and glasses standing in front of a body of water'">'a man wearing a hat and glasses standing in front of a body of water'</span>
+          <figcaption class="portrait__cap">
+            <span class="fn mono" data-i="fig0">Fig. 0</span>
+            <span data-i="fig0.cap">Captioned by the model I fine-tuned:</span>
+            <q id="caption" data-dyn data-text="a man wearing a hat and glasses standing in front of a body of water">a man wearing a hat and glasses standing in front of a body of water</q>
+            <a class="u" href="#captioning" data-i="fig0.try">Try it on your own photo</a>
           </figcaption>
         </figure>
       </div>
+
+      <!-- Fig. 1: life as a dataset -->
+      <figure class="fig fig--life" id="fig1">
+        <figcaption class="fig__head">
+          <p class="fig__t"><span class="fn mono">Fig. 1</span> <span data-i="fig1.t">Everything I've worked on, on one time axis</span></p>
+          <p class="fig__hint mono" data-i="fig1.hint">point to travel in time · click an item to read more</p>
+        </figcaption>
+        <div class="tools" role="group" aria-label="Highlight items by tool" data-ia="fig1.tools">
+          <span class="tools__l mono" data-i="fig1.used">used</span>
+          <button type="button" class="tog" data-tool="" aria-pressed="true" data-i="all">all</button>
+          <button type="button" class="tog" data-tool="Python" aria-pressed="false">Python</button>
+          <button type="button" class="tog" data-tool="R" aria-pressed="false">R</button>
+          <button type="button" class="tog" data-tool="SQL" aria-pressed="false">SQL</button>
+          <button type="button" class="tog" data-tool="Power BI" aria-pressed="false">Power BI</button>
+          <button type="button" class="tog" data-tool="Excel" aria-pressed="false">Excel</button>
+          <button type="button" class="tog" data-tool="scikit-learn" aria-pressed="false">scikit-learn</button>
+          <button type="button" class="tog" data-tool="PyTorch" aria-pressed="false">PyTorch</button>
+          <button type="button" class="tog" data-tool="Swift" aria-pressed="false">Swift</button>
+        </div>
+        <div class="life" id="life" data-cursor="cross" role="img" aria-label="Timeline from 2021 to 2027: a BSc in Data Analytics 2021–2025, Apple Developer Academy 2023–2024, Sales Data Analyst at KFT 2024–2025, MSc Data Science 2025–2027, discoCVI on CRAN since 2025, green-computing research since 2026, and eleven projects." data-ia="fig1.aria"></div>
+        <p class="life__read mono" id="life-read" data-dyn aria-live="polite"></p>
+        <p class="fig__src mono" data-i="fig1.src">Bars are degrees and roles, dots are projects and papers. Source: my CV and GitHub.</p>
+      </figure>
     </section>
 
-    <!-- ================= TICKER ================= -->
-    <div class="ticker" aria-label="Highlights">
-      <div class="ticker__track">
-        <ul class="ticker__list">
-          <li><b>MSC_AVG</b> 28.5/30 <i class="up">▲</i></li>
-          <li><b>LATE_ORDERS</b> 57.3% <i class="dn">▼</i></li>
-          <li><b>BLEU-4</b> 36.5 <i class="up">▲</i> vs 9.4</li>
-          <li><b>arXiv</b> 2611.25114 <i class="up">▲</i></li>
-          <li><b>DISCO_SPEEDUP</b> up to 138× <i class="up">▲</i></li>
-          <li><b>discoCVI</b> on CRAN <i class="up">▲</i></li>
-          <li><b>PROFIT_SHARE</b> 8/50 cats → 84.6%</li>
-          <li><b>MNIST_ACC</b> 97% <i class="up">▲</i></li>
-          <li><b>LANGS</b> EN · IT · FA · TR</li>
-          <li><b>ERASMUS</b> Hamburg 2027</li>
-        </ul>
-        <ul class="ticker__list" aria-hidden="true">
-          <li><b>MSC_AVG</b> 28.5/30 <i class="up">▲</i></li>
-          <li><b>LATE_ORDERS</b> 57.3% <i class="dn">▼</i></li>
-          <li><b>BLEU-4</b> 36.5 <i class="up">▲</i> vs 9.4</li>
-          <li><b>arXiv</b> 2611.25114 <i class="up">▲</i></li>
-          <li><b>DISCO_SPEEDUP</b> up to 138× <i class="up">▲</i></li>
-          <li><b>discoCVI</b> on CRAN <i class="up">▲</i></li>
-          <li><b>PROFIT_SHARE</b> 8/50 cats → 84.6%</li>
-          <li><b>MNIST_ACC</b> 97% <i class="up">▲</i></li>
-          <li><b>LANGS</b> EN · IT · FA · TR</li>
-          <li><b>ERASMUS</b> Hamburg 2027</li>
-        </ul>
-      </div>
-    </div>
+    <!-- ============ §1 WORK ============ -->
+    <section class="sec wrap" id="work" aria-labelledby="work-h">
+      <header class="sec__h">
+        <span class="sec__n mono">§1</span>
+        <h2 id="work-h" data-i="work.h">Selected work</h2>
+        <p class="sec__d" data-i="work.d">Three projects, written the way I would present them at work: the question, what I did, and what the data said.</p>
+      </header>
 
-    <!-- ================= ABOUT ================= -->
-    <section class="cell wrap" id="about" aria-labelledby="about-h">
-      <p class="cell__in mono" data-n="1"><span class="prompt">In [<span class="n"> </span>]:</span> amin.describe()</p>
-      <div class="cell__out about">
-        <div class="about__text reveal">
-          <h2 id="about-h" class="h2">Numbers are only useful<br />when someone can <em>act</em> on them.</h2>
-          <p>
-            I started with a Bachelor's in Data Analytics (Statistics) in Caserta, and I'm now doing a Master's in
-            Data Science in Milan. Along the way I prepared weekly sales reports for a steel trading company,
-            built apps in international teams at the Apple Developer Academy, and became co-author of an
-            R package on CRAN. I have also published a preprint on arXiv.
-          </p>
-          <p>
-            The common thread: take a vague question ("why are orders late?"), find the data that answers it,
-            and explain the answer so a non-technical person can act on it. I work just as happily on the
-            dashboard as on the model behind it.
-          </p>
+      <!-- 1.1 supply chain -->
+      <article class="case" id="supply" aria-labelledby="c1-h">
+        <div class="case__text">
+          <p class="kicker mono"><span class="case__n">1.1</span> <span data-i="c1.k">Supply chain analytics · Python · SQL · Power BI · Excel</span></p>
+          <h3 id="c1-h" class="case__h" data-i="c1.h">57.3% of orders arrive late, and the map has nothing to do with it.</h3>
+          <p data-i="c1.p1">The DataCo dataset has 180,519 order lines from five markets. Geography was the obvious suspect, but every market sits between 56.5% and 57.7% late. The cause is the promise: First Class promises one day and takes two, so it is late 100% of the time.</p>
+          <p data-i="c1.p2">My recommendation was to promise what the carrier actually delivers. Nothing about the route has to change.</p>
+          <ol class="steps">
+            <li data-i="c1.s1">Cleaned 180,519 rows into 65,752 orders with pandas</li>
+            <li data-i="c1.s2">Answered 7 business questions in SQL (SQLite)</li>
+            <li data-i="c1.s3">Built a Power BI dashboard, and an Excel version with pivot tables</li>
+          </ol>
+          <a class="u arrow" href="https://github.com/aminentezari/supply-chain-dashboard" target="_blank" rel="noopener" data-i="repo">Repository</a>
         </div>
-
-        <div class="df reveal" role="table" aria-label="Amin at a glance">
-          <div class="df__head" role="row">
-            <span role="columnheader"></span><span role="columnheader">value</span>
-          </div>
-          <div class="df__row" role="row"><span role="rowheader">degree</span><span role="cell">MSc Data Science</span></div>
-          <div class="df__row" role="row"><span role="rowheader">university</span><span role="cell">Milano-Bicocca</span></div>
-          <div class="df__row" role="row"><span role="rowheader">avg_grade</span><span role="cell"><b>28.5</b> / 30</span></div>
-          <div class="df__row" role="row"><span role="rowheader">bsc</span><span role="cell">Data Analytics · GPA 3.45/4</span></div>
-          <div class="df__row" role="row"><span role="rowheader">based_in</span><span role="cell">Milan, IT</span></div>
-          <div class="df__row" role="row"><span role="rowheader">work_mode</span><span role="cell">on-site · hybrid · remote</span></div>
-          <div class="df__row" role="row"><span role="rowheader">preprint</span><span role="cell"><a href="https://arxiv.org/abs/2611.25114" target="_blank" rel="noopener">arXiv:2611.25114</a></span></div>
-          <div class="df__row" role="row"><span role="rowheader">languages</span><span role="cell">EN · IT · FA · TR</span></div>
-          <p class="df__foot mono">8 rows × 1 columns</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FEATURED ================= -->
-    <section class="cell wrap" id="work" aria-labelledby="work-h">
-      <p class="cell__in mono" data-n="2"><span class="prompt">In [<span class="n"> </span>]:</span> projects.query(<span class="str">"featured"</span>)</p>
-      <div class="cell__out">
-        <h2 id="work-h" class="sr-only">Selected work</h2>
-
-        <article class="case reveal">
-          <header class="case__head">
-            <p class="eyebrow mono">Case study · Supply chain analytics · Python · SQLite · Power BI</p>
-            <h3 class="case__title">57.3% of orders arrive late, and it isn't about <em>where</em> they ship.</h3>
-          </header>
-
-          <div class="case__grid">
-            <div class="case__story">
-              <p>
-                Using the DataCo Smart Supply Chain dataset, I set out to find what drives late deliveries and profit.
-                The obvious suspect was geography, but late orders are just as common in <strong>every market</strong>.
-                The real cause is <strong>unrealistic delivery promises by shipping mode</strong>: the schedule was wrong, not the route.
-              </p>
-              <p>
-                On the profit side, an ABC analysis showed the business depends on a handful of categories:
-                <strong>8 of 50 categories generate 84.6% of profit</strong>.
-              </p>
-              <ol class="steps mono">
-                <li><span>01</span>Cleaned 180k order lines with pandas</li>
-                <li><span>02</span>Wrote 7 business queries in SQL (SQLite)</li>
-                <li><span>03</span>Built an interactive Power BI dashboard</li>
-              </ol>
-              <a class="arrow" href="https://github.com/aminentezari/supply-chain-dashboard" target="_blank" rel="noopener">View the repository</a>
-            </div>
-
-            <div class="case__viz">
-              <div class="kpis">
-                <div><b class="count" data-to="180" data-suffix="k">180k</b><span>order lines</span></div>
-                <div><b class="count" data-to="62897" data-sep="1">62,897</b><span>shipped orders</span></div>
-                <div><b>7</b><span>SQL queries</span></div>
+        <div class="case__figs">
+          <figure class="fig">
+            <figcaption class="fig__head">
+              <p class="fig__t"><span class="fn mono">Fig. 1.1</span> <span data-i="f11.t">Promised vs. actual delivery days</span></p>
+              <div class="seg" role="group" aria-label="Delivery promise" data-ia="f11.seg">
+                <button type="button" class="seg__b" data-p="now" aria-pressed="true" data-i="f11.now">current promise</button>
+                <button type="button" class="seg__b" data-p="fix" aria-pressed="false" data-i="f11.fix">promise what you deliver</button>
               </div>
+            </figcaption>
+            <div class="dumb" id="dumb" role="img" aria-label="First Class: promised 1 day, takes 2, 100% late. Second Class: promised 2, takes about 4, 80% late. Standard Class: promised 4, takes about 4, 39.8% late." data-ia="f11.aria"></div>
+            <p class="dumb__key mono"><span><i class="k k--p"></i><span data-i="f11.kp">promised</span></span><span><i class="k k--a"></i><span data-i="f11.ka">actual</span></span><span class="dumb__note" id="dumb-note" data-dyn></span></p>
+            <p class="fig__src mono" data-i="f11.src">Source: DataCo Smart Supply Chain (Kaggle), 62,897 shipped orders. Same Day (48.4% late) not shown.</p>
+          </figure>
+          <figure class="fig">
+            <figcaption class="fig__head"><p class="fig__t"><span class="fn mono">Fig. 1.2</span> <span data-i="f12.t">8 of 50 product categories make 84.6% of the profit</span></p></figcaption>
+            <div class="waffle" id="waffle" role="img" aria-label="50 squares, 8 highlighted: 8 of 50 categories generate 84.6 percent of profit" data-ia="f12.aria"></div>
+            <p class="fig__src mono" data-i="f12.src">ABC analysis of profit by category. Fishing alone is 19.2% of profit.</p>
+          </figure>
+        </div>
+      </article>
 
-              <figure class="chart">
-                <figcaption class="chart__t mono">share of orders by delivery status</figcaption>
-                <div class="split" role="img" aria-label="57.3 percent of orders late, 42.7 percent not late">
-                  <div class="split__late" style="--v:57.3%"><span>57.3% late</span></div>
-                  <div class="split__ok"><span>42.7%</span></div>
-                </div>
-                <p class="chart__note mono">↳ the same pattern in every market, so the cause is the shipping-mode promise</p>
-              </figure>
+      <!-- 1.2 olist -->
+      <article class="case case--flip" id="olist" aria-labelledby="c2-h">
+        <div class="case__text">
+          <p class="kicker mono"><span class="case__n">1.2</span> <span data-i="c2.k">E-commerce analytics · PostgreSQL · Python · scikit-learn · Power BI</span></p>
+          <h3 id="c2-h" class="case__h" data-i="c2.h">Check the riskiest 20% of orders and you reach 42.5% of the bad reviews.</h3>
+          <p data-i="c2.p1">About 99,000 orders from Olist, a Brazilian marketplace. Late orders are only 8.1% of deliveries, but they average 2.57 stars against 4.29 for orders on time. I trained a model on orders up to March 2018 and tested it on 31,064 later orders it had never seen.</p>
+          <p data-i="c2.p2">The model leans on order complexity: the number of items and of sellers matter most. That shows what it uses, not what causes bad reviews.</p>
+          <div class="score" role="img" aria-label="Average review score: 4.29 on time, 2.57 late" data-ia="c2.score">
+            <p class="score__t mono" data-i="c2.score.t">average review score, out of 5</p>
+            <div class="score__r"><span class="mono" data-i="ontime">on time</span><i style="--v:85.8%"></i><b>4.29</b></div>
+            <div class="score__r score__r--late"><span class="mono" data-i="late">late</span><i style="--v:51.4%"></i><b>2.57</b></div>
+          </div>
+          <a class="u arrow" href="https://github.com/aminentezari/olist-customer-analytics" target="_blank" rel="noopener" data-i="repo">Repository</a>
+        </div>
+        <div class="case__figs">
+          <figure class="fig triage">
+            <figcaption class="fig__head">
+              <p class="fig__t"><span class="fn mono">Fig. 1.3</span> <span data-i="f13.t">You can check 200 of these 1,000 orders. Which ones?</span></p>
+              <div class="seg" role="group" aria-label="Which orders to check" data-ia="f13.seg">
+                <button type="button" class="seg__b" data-mode="random" aria-pressed="true" data-i="f13.rand">a random 20%</button>
+                <button type="button" class="seg__b" data-mode="model" aria-pressed="false" data-i="f13.model">the model's top 20%</button>
+              </div>
+            </figcaption>
+            <div class="triage__grid" role="img"></div>
+            <p class="triage__legend mono"><span><i class="lg lg--bad"></i><span data-i="f13.l1">bad review, missed</span></span><span><i class="lg lg--hit"></i><span data-i="f13.l2">bad review, caught</span></span><span><i class="lg lg--chk"></i><span data-i="f13.l3">checked</span></span></p>
+            <p class="triage__out" data-dyn aria-live="polite"></p>
+            <p class="fig__src mono" data-i="f13.src">1 dot ≈ 31 test orders. Rates measured on 31,064 orders from April to August 2018 (lift 2.13).</p>
+          </figure>
+        </div>
+      </article>
 
-              <figure class="chart">
-                <figcaption class="chart__t mono">product categories · ■ = top 8 by profit</figcaption>
-                <div class="waffle" role="img" aria-label="8 of 50 categories, highlighted, generate 84.6 percent of profit"></div>
-                <p class="chart__note mono"><b>8</b> of 50 categories → <b>84.6%</b> of profit</p>
-              </figure>
+      <!-- 1.3 captioning -->
+      <article class="case" id="captioning" aria-labelledby="c3-h">
+        <div class="case__text">
+          <p class="kicker mono"><span class="case__n">1.3</span> <span data-i="c3.k">Deep learning · PyTorch · Hugging Face · COCO 2014</span></p>
+          <h3 id="c3-h" class="case__h" data-i="c3.h">A pretrained model beat my from-scratch decoder by 4×, training 0.71% of its weights.</h3>
+          <p data-i="c3.p1">Two ways to describe an image in words. I built an EfficientNetV2-S encoder with a 6-layer Transformer decoder (29.3M parameters), and compared it with BLIP fine-tuned with LoRA, which trains only 1.77M parameters. The lesson: pretraining on 129M image–text pairs matters more than architecture.</p>
+          <table class="tbl">
+            <caption class="sr-only" data-i="c3.tcap">Caption quality on COCO 2014</caption>
+            <thead><tr><th scope="col" data-i="model">model</th><th scope="col">BLEU-1</th><th scope="col">BLEU-4</th><th scope="col">CIDEr</th><th scope="col" data-i="trained">trained</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i="c3.m1">EffNetV2 + Transformer</th><td>37.91</td><td>9.39</td><td>0.85</td><td>29.3M</td></tr>
+              <tr class="hl"><th scope="row">BLIP + LoRA</th><td>76.00</td><td>36.54</td><td>1.35</td><td>1.77M</td></tr>
+            </tbody>
+          </table>
+          <p class="links-row"><a class="u arrow" href="https://github.com/aminentezari/image-captioning-coco2014" target="_blank" rel="noopener" data-i="repo">Repository</a> <a class="u arrow" href="https://huggingface.co/spaces/amin-en/image-captioning-coco" target="_blank" rel="noopener" data-i="c3.space">Hugging Face Space</a></p>
+        </div>
+        <div class="case__figs">
+          <figure class="fig capdemo" id="capdemo">
+            <figcaption class="fig__head">
+              <p class="fig__t"><span class="fn mono">Fig. 1.4</span> <span data-i="f14.t">Run the model on your own image</span></p>
+              <p class="capdemo__status mono" id="cap-status" data-dyn></p>
+            </figcaption>
+            <label class="drop" id="cap-drop">
+              <input type="file" id="cap-file" accept="image/*" class="sr-only" />
+              <img id="cap-prev" alt="" hidden />
+              <span class="drop__empty" id="cap-empty"><b data-i="f14.drop">Drop an image here</b> <span data-i="f14.click">or click to choose one</span></span>
+            </label>
+            <div class="capdemo__row">
+              <div class="seg" role="group" aria-label="Model" data-ia="model">
+                <button type="button" class="seg__b" data-m="blip" aria-pressed="true">BLIP + LoRA</button>
+                <button type="button" class="seg__b" data-m="custom" aria-pressed="false">EffNetV2</button>
+              </div>
+              <button type="button" class="btn btn--ink runbtn" id="cap-run" disabled data-dyn>Run the model</button>
+              <button type="button" class="linkbtn" id="cap-sample" data-i="f14.sample">or use my photo</button>
             </div>
+            <div class="capout" aria-live="polite">
+              <p class="capout__text" id="cap-text" data-dyn></p>
+              <p class="capout__meta mono" id="cap-meta" data-dyn></p>
+            </div>
+            <p class="fig__src mono" data-i="f14.src">Runs on my Hugging Face Space (free CPU). Your image is sent there only to be captioned.</p>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ §2 RESEARCH ============ -->
+    <section class="sec wrap" id="research" aria-labelledby="res-h">
+      <header class="sec__h">
+        <span class="sec__n mono">§2</span>
+        <h2 id="res-h" data-i="res.h">Research &amp; open source</h2>
+        <p class="sec__d" data-i="res.d">How do you judge a clustering when there are no labels, and what does judging it cost? That's the question behind my R package and my research.</p>
+      </header>
+
+      <article class="case" id="disco" aria-labelledby="r1-h">
+        <div class="case__text">
+          <p class="kicker mono"><span class="case__n">2.1</span> <span data-i="r1.k">R package on CRAN · co-author and maintainer · since 11/2025</span></p>
+          <h3 id="r1-h" class="case__h" data-i="r1.h">I rewrote discoCVI to run 138× faster, with identical scores.</h3>
+          <p data-i="r1.p1">DISCO scores density-based clusterings, noise points included. Version 0.1.1 kept several n × n distance matrices in memory. In 0.2, I read everything DISCO needs from the single-linkage merge tree of the mutual-reachability minimum spanning tree, so memory grows linearly and 100,000 points take 50 seconds.</p>
+          <p data-i="r1.p2">Before that, I validated the first R implementation on 8 benchmark datasets and found and fixed 3 bugs. One evaluation of 4,000 points went from 45 mWh to 0.26 mWh of energy.</p>
+          <pre class="code mono" aria-label="R code"><span class="dim">&gt;</span> install.packages(<span class="s">"discoCVI"</span>)
+<span class="dim">&gt;</span> disco_score(X, labels)</pre>
+          <ul class="pubs">
+            <li><span data-i="r1.pub1">Entezari A. (2026). <em>Fast and Memory-Light Evaluation of Density-Based Clusterings with the DISCO Index in R.</em> arXiv preprint.</span> <a class="u" href="https://arxiv.org/abs/2611.25114" target="_blank" rel="noopener">arXiv:2611.25114</a></li>
+            <li data-i="r1.pub2">Single-author article on discoCVI, under review at <em>The R Journal</em>.</li>
+            <li><span>Entezari A., Chicco D., Beer A., Krieger L., Weber P. (2025). <em>discoCVI</em>. CRAN.</span> <a class="u" href="https://doi.org/10.32614/CRAN.package.discoCVI" target="_blank" rel="noopener">doi:10.32614/CRAN.package.discoCVI</a></li>
+          </ul>
+          <p class="links-row"><a class="u arrow" href="https://github.com/aminentezari/discoCVI" target="_blank" rel="noopener" data-i="repo">Repository</a> <a class="u arrow" href="https://CRAN.R-project.org/package=discoCVI" target="_blank" rel="noopener">CRAN</a></p>
+        </div>
+        <div class="case__figs">
+          <figure class="fig">
+            <figcaption class="fig__head">
+              <p class="fig__t"><span class="fn mono">Fig. 2.1</span> <span id="bench-t" data-dyn>Runtime vs. number of points</span></p>
+              <div class="seg" role="group" aria-label="Measure" data-ia="f21.seg">
+                <button type="button" class="seg__b" data-m="time" aria-pressed="true" data-i="f21.time">runtime</button>
+                <button type="button" class="seg__b" data-m="mem" aria-pressed="false" data-i="f21.mem">peak memory</button>
+              </div>
+            </figcaption>
+            <div class="bench" id="bench" data-cursor="cross" role="img" aria-label="Log-log chart. Version 0.1.1 takes 18.6 seconds on 4,000 points and cannot run beyond; version 0.2 takes 0.134 seconds on 4,000 points and 50 seconds on 100,000." data-ia="f21.aria"></div>
+            <p class="bench__key mono" id="bench-key" data-dyn></p>
+            <p class="fig__src mono" data-i="f21.src">Log scales. MacBook Pro M2 Pro, single thread, median of repeated runs. Scores identical in every comparison.</p>
+          </figure>
+        </div>
+      </article>
+
+      <article class="case case--flip" id="green" aria-labelledby="r2-h">
+        <div class="case__text">
+          <p class="kicker mono"><span class="case__n">2.2</span> <span data-i="r2.k">Research · with Prof. Davide Chicco, University of Toronto · since 05/2026</span></p>
+          <h3 id="r2-h" class="case__h" data-i="r2.h">Which clustering score is the greenest? It depends on how big your data is.</h3>
+          <p data-i="r2.p1">We measure the energy, CO₂ and runtime of five density-based validation indices with CodeCarbon, on five public biomedical datasets clustered with HDBSCAN: 525 runs in total.</p>
+          <p data-i="r2.p2">On about 170 patients, DBCV and DISCO are the cheapest. On 1,000–1,250 patients they cost about 9× more and become the most expensive, while CDbw and AUCC stay almost flat. We are writing a paper with recommendations.</p>
+          <a class="u arrow" href="https://github.com/aminentezari/Green-computing-research" target="_blank" rel="noopener" data-i="code">Research code</a>
+        </div>
+        <div class="case__figs">
+          <figure class="fig">
+            <figcaption class="fig__head">
+              <p class="fig__t"><span class="fn mono">Fig. 2.2</span> <span data-i="f22.t">Energy per run, by validation index</span></p>
+            </figcaption>
+            <div class="seg seg--wrap" role="group" aria-label="Dataset" data-ia="f22.seg" id="green-seg"></div>
+            <div class="gbars" id="gbars" role="img"></div>
+            <p class="fig__src mono" data-i="f22.src">Mean energy per run in mWh, measured with CodeCarbon. Source: Green-computing-research.</p>
+          </figure>
+        </div>
+      </article>
+
+      <article class="play" id="play-sec" aria-labelledby="r3-h">
+        <div class="play__text">
+          <p class="kicker mono"><span class="case__n">2.3</span> <span data-i="r3.k">Try it · DBSCAN · runs in your browser</span></p>
+          <h3 id="r3-h" class="case__h" data-i="r3.h">Make some clusters, and some noise.</h3>
+          <p data-i="r3.p">Click to drop a group of points, or drag to paint. A point with enough neighbours inside the radius ε grows a cluster; points left alone stay noise. Clusterings like this one, noise included, are what DISCO scores.</p>
+          <div class="ctl">
+            <div class="ctl__r"><label class="mono" for="eps" data-i="r3.eps">radius ε</label><input type="range" id="eps" min="12" max="60" value="26" /><output class="mono" id="eps-v" for="eps" data-dyn></output></div>
+            <div class="ctl__r"><label class="mono" for="minpts" data-i="r3.min">min. points</label><input type="range" id="minpts" min="2" max="12" value="5" /><output class="mono" id="minpts-v" for="minpts" data-dyn></output></div>
+          </div>
+          <p class="play__btns"><button type="button" class="btn btn--line btn--sm" id="play-new" data-i="r3.new">new data</button> <button type="button" class="btn btn--line btn--sm" id="play-clear" data-i="r3.clear">clear</button></p>
+        </div>
+        <figure class="fig play__fig">
+          <figcaption class="fig__head"><p class="fig__t"><span class="fn mono">Fig. 2.3</span> <span data-i="f23.t">Density-based clustering, live</span></p></figcaption>
+          <canvas id="play" role="img" data-cursor="add"></canvas>
+          <p class="play__stat mono" id="play-stat" data-dyn aria-live="polite"></p>
+        </figure>
+      </article>
+    </section>
+
+    <!-- ============ §3 PROJECTS ============ -->
+    <section class="sec wrap" id="projects" aria-labelledby="pr-h">
+      <header class="sec__h">
+        <span class="sec__n mono">§3</span>
+        <h2 id="pr-h" data-i="pr.h">More projects</h2>
+        <p class="sec__d" data-i="pr.d">University and personal projects, each with its code on GitHub. Open a row for the method and the numbers.</p>
+      </header>
+
+      <div class="idx">
+        <div class="idx__bar">
+          <div class="tools" role="group" aria-label="Filter projects" data-ia="pr.filter">
+            <button type="button" class="tog" data-f="all" aria-pressed="true" data-i="all">all</button>
+            <button type="button" class="tog" data-f="ml" aria-pressed="false" data-i="pr.ml">machine learning</button>
+            <button type="button" class="tog" data-f="bi" aria-pressed="false" data-i="pr.bi">analytics &amp; BI</button>
+            <button type="button" class="tog" data-f="sys" aria-pressed="false" data-i="pr.sys">systems &amp; apps</button>
+          </div>
+          <p class="idx__count mono"><span id="idx-count">7</span> <span data-i="pr.rows">projects</span></p>
+        </div>
+
+        <details class="row" data-t="ml" id="p-house">
+          <summary>
+            <span class="row__y mono">2026</span>
+            <span class="row__name" data-i="p1.n">King County house price prediction</span>
+            <span class="row__stack mono" data-i="p1.s">KNIME · team project</span>
+            <span class="row__res"><b>0.703</b> <span class="mono">R²</span></span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p1.p1">A KNIME pipeline on 21,612 house sales: feature engineering, log transform, normalisation and a 70/30 train/test split. I compared four regression models; random forest was best (test R² 0.703, 5-fold cross-validation RMSE 0.286 on log price).</p>
+              <p data-i="p1.p2">PCA kept 12 components (95% of the variance), and K-Means found a standard and a premium market segment (65% and 35% of properties).</p>
+              <a class="u arrow" href="https://github.com/aminentezari/Machine-learning-house-price" target="_blank" rel="noopener" data-i="repo">Repository</a>
+            </div>
+            <figure class="mini" role="img" aria-label="Test R squared: random forest 0.703, gradient boosted trees 0.696, linear regression 0.663, linear regression on PCA 0.654, decision tree 0.620" data-ia="p1.aria">
+              <figcaption class="mono" data-i="p1.fig">test-set R², by model</figcaption>
+              <div class="hb hb--hl"><span data-i="p1.rf">random forest</span><i style="--v:70.3%"></i><b>0.703</b></div>
+              <div class="hb"><span data-i="p1.gbt">gradient boosted trees</span><i style="--v:69.6%"></i><b>0.696</b></div>
+              <div class="hb"><span data-i="p1.lr">linear regression</span><i style="--v:66.3%"></i><b>0.663</b></div>
+              <div class="hb"><span data-i="p1.pca">linear reg. on PCA</span><i style="--v:65.4%"></i><b>0.654</b></div>
+              <div class="hb"><span data-i="p1.dt">decision tree</span><i style="--v:62%"></i><b>0.620</b></div>
+            </figure>
+          </div>
+        </details>
+
+        <details class="row" data-t="bi ml" id="p-phone">
+          <summary>
+            <span class="row__y mono">2025</span>
+            <span class="row__name" data-i="p2.n">Mobile phone pricing and performance</span>
+            <span class="row__stack mono">Python · statsmodels · Power BI</span>
+            <span class="row__res"><b>0.816</b> <span class="mono">R²</span></span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p2.p1">379 phone models from 16 brands. An OLS regression on log price explains 81.6% of the variance and measures the effect of RAM, storage, battery, camera and brand. RAM is the strongest hardware predictor: about +$60 per GB at the average price.</p>
+              <p data-i="p2.p2">Isolation Forest flagged 19 outliers (mostly premium Apple and Samsung models), phones under $400 were ranked by a value score, and Power BI dashboards let you explore prices by brand.</p>
+              <a class="u arrow" href="https://github.com/aminentezari/MobilePrice-Analysis" target="_blank" rel="noopener" data-i="repo">Repository</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="row" data-t="bi" id="p-yt">
+          <summary>
+            <span class="row__y mono">2025</span>
+            <span class="row__name" data-i="p3.n">YouTube trending videos in 10 countries</span>
+            <span class="row__stack mono" data-i="p3.s">Python · pandas · team project</span>
+            <span class="row__res"><b>2,620</b> <span class="mono" data-i="p3.r">bad rows out</span></span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p3.p1">Merged trending-video data from 10 countries (November 2017 to June 2018) with the JSON category files, removed 2,620 invalid rows, and compared views, like/dislike ratios, tags and publishing times by country.</p>
+              <a class="u arrow" href="https://github.com/aminentezari/youtube-trending-analysis-bicocca1" target="_blank" rel="noopener" data-i="repo">Repository</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="row" data-t="ml" id="p-thesis">
+          <summary>
+            <span class="row__y mono">2025</span>
+            <span class="row__name"><span data-i="p4.n">Noise vs. regularization in LDA + KNN</span> <small class="mono" data-i="p4.tag">BSc thesis</small></span>
+            <span class="row__stack mono">Python · NumPy · MNIST</span>
+            <span class="row__res"><b>91.75%</b> <span class="mono" data-i="p4.r">clean</span></span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p4.p1">Classical LDA breaks down in high dimensions because the within-class scatter matrix becomes ill-conditioned. I implemented a ridge-regularized LDA from scratch, projected MNIST to 9 dimensions, and classified with KNN (k = 7): 91.75% accuracy on clean digits.</p>
+              <p data-i="p4.p2">Then I added 5 kinds of noise to the test set only. Salt-and-pepper hurts most; speckle barely matters. A surprise: stronger zigzag distortion made the model more robust.</p>
+              <a class="u arrow" href="https://github.com/aminentezari/lda-knn-noise-robustness" target="_blank" rel="noopener" data-i="repo">Repository</a>
+            </div>
+            <figure class="mini" role="img" aria-label="Largest accuracy drop by noise type: salt and pepper 81.5%, Gaussian 74.8%, zigzag 41.1%, blur 34.3%, speckle 5.5%" data-ia="p4.aria">
+              <figcaption class="mono" data-i="p4.fig">largest accuracy drop, by noise type</figcaption>
+              <div class="hb hb--bad"><span data-i="p4.sp">salt &amp; pepper</span><i style="--v:81.5%"></i><b>81.5%</b></div>
+              <div class="hb hb--bad"><span data-i="p4.ga">Gaussian</span><i style="--v:74.8%"></i><b>74.8%</b></div>
+              <div class="hb hb--bad"><span>zigzag</span><i style="--v:41.1%"></i><b>41.1%</b></div>
+              <div class="hb hb--bad"><span data-i="p4.bl">blur</span><i style="--v:34.3%"></i><b>34.3%</b></div>
+              <div class="hb hb--bad"><span>speckle</span><i style="--v:5.5%"></i><b>5.5%</b></div>
+            </figure>
+          </div>
+        </details>
+
+        <details class="row" data-t="sys" id="p-bl">
+          <summary>
+            <span class="row__y mono">2025</span>
+            <span class="row__name" data-i="p5.n">big.LITTLE CPU architecture simulation</span>
+            <span class="row__stack mono" data-i="p5.s">JMT · queueing models</span>
+            <span class="row__res" data-i="p5.r">throughput</span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p5.p1">A big.LITTLE system (high-performance and energy-efficient cores) simulated with Java Modeling Tools, with hyperexponential service times for heavy tasks and Erlang for light ones. Comparing task-assignment probabilities showed throughput is best when heavy tasks go to the high-performance cores.</p>
+              <a class="u arrow" href="https://github.com/aminentezari/Computer-system-modeling-final" target="_blank" rel="noopener" data-i="repo">Repository</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="row" data-t="sys" id="p-db">
+          <summary>
+            <span class="row__y mono">2024</span>
+            <span class="row__name" data-i="p6.n">Academy database management system</span>
+            <span class="row__stack mono" data-i="p6.s">SQL · ER design</span>
+            <span class="row__res"><b>10</b> <span class="mono" data-i="p6.r">entities</span></span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p6.p1">A relational database for a university academy: staff and two kinds of students, device loans, lectures and certifications, assignments with feedback, attendance, salaries and company billing. The schema encodes real business rules, such as returning devices after 2 years and a cap of 5 lectures per certificate.</p>
+              <a class="u arrow" href="https://github.com/aminentezari/data-base-management" target="_blank" rel="noopener" data-i="repo">Repository</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="row" data-t="sys" id="p-fl">
+          <summary>
+            <span class="row__y mono">2024</span>
+            <span class="row__name"><span data-i="p7.n">Flourish, a habit tracker that grows a plant</span> <small class="mono">Apple Academy</small></span>
+            <span class="row__stack mono">SwiftUI · CoreData · Figma</span>
+            <span class="row__res" data-i="p7.r">iOS app</span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p7.p1">An iOS app that turns daily habits into a growing plant: complete tasks and it grows, miss them and it wilts. Designed with ADHD-friendly principles, from user research and a Figma prototype to a SwiftUI and CoreData app on TestFlight.</p>
+              <a class="u arrow" href="https://github.com/aminentezari/Flourish" target="_blank" rel="noopener" data-i="repo">Repository</a>
+            </div>
+          </div>
+        </details>
+
+        <p class="idx__empty mono" hidden data-i="pr.empty">No projects of this type.</p>
+        <p class="idx__foot"><a class="u arrow" href="https://github.com/aminentezari?tab=repositories" target="_blank" rel="noopener" data-i="pr.all">All repositories on GitHub</a></p>
+      </div>
+    </section>
+
+    <!-- ============ §4 EXPERIENCE ============ -->
+    <section class="sec wrap" id="path" aria-labelledby="path-h">
+      <header class="sec__h">
+        <span class="sec__n mono">§4</span>
+        <h2 id="path-h" data-i="path.h">Experience &amp; education</h2>
+      </header>
+
+      <div class="cv">
+        <h3 class="cv__g mono" data-i="path.work">Experience</h3>
+        <article class="entry" id="e-kft">
+          <p class="entry__when mono">07/2024 – 01/2025<br /><span data-i="tabriz">Tabriz, Iran</span></p>
+          <div>
+            <h4 class="entry__h">Sales Data Analyst <span class="entry__org">KFT, Kavian Steel Trading</span></h4>
+            <ul>
+              <li data-i="kft.1">Tracked daily market prices of steel products (rebar, wire rod and steel beams, in several sizes) against competitors, to keep warehouse and factory price lists up to date.</li>
+              <li data-i="kft.2">Collected and cleaned sales data in Excel, fixing errors, duplicates and missing values before analysis.</li>
+              <li data-i="kft.3">Analysed sales by product type and size with pivot tables, using conditional formatting to highlight price changes.</li>
+              <li data-i="kft.4">Built a reusable weekly report template in Excel, with charts on price trends and sales, used every week to report to management.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry" id="e-apple">
+          <p class="entry__when mono">09/2023 – 05/2024<br /><span data-i="naples">Naples, Italy</span></p>
+          <div>
+            <h4 class="entry__h"><span data-i="apple.h">Student Developer (user research and product analysis)</span> <span class="entry__org">Apple Developer Academy</span></h4>
+            <ul>
+              <li data-i="apple.1">Collected and analysed user data from surveys, interviews and usability tests, and turned the findings into requirements for app features.</li>
+              <li data-i="apple.2">Analysed tester feedback from TestFlight releases of 4 team apps to decide which features to improve.</li>
+              <li data-i="apple.3">Planned tasks and deadlines, tracked progress and presented the finished apps; built them with Swift, SwiftUI and Xcode, using Git and GitHub in an agile team.</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3 class="cv__g mono" data-i="path.edu">Education</h3>
+        <article class="entry" id="e-msc">
+          <p class="entry__when mono">09/2025 – 09/2027<br /><span data-i="milan.it">Milan, Italy</span></p>
+          <div>
+            <h4 class="entry__h"><span data-i="msc.h">MSc in Data Science</span> <span class="entry__org" data-i="msc.o">University of Milano-Bicocca</span></h4>
+            <p class="entry__note"><span data-i="msc.n">Average 28.5/30 · expected graduation 09/2027 · Erasmus exchange at the University of Hamburg, summer 2027.</span></p>
+            <p class="entry__c" data-i="msc.c">Machine Learning and Decision Models, Foundations of Deep Learning, Data Management and Visualization, Data Science Lab, Foundations of Computer Science.</p>
+          </div>
+        </article>
+        <article class="entry" id="e-bsc">
+          <p class="entry__when mono">2021 – 2025<br /><span data-i="caserta">Caserta, Italy</span></p>
+          <div>
+            <h4 class="entry__h"><span data-i="bsc.h">BSc in Data Analytics (L-41, Statistics)</span> <span class="entry__org">Università degli Studi della Campania Luigi Vanvitelli</span></h4>
+            <p class="entry__note" data-i="bsc.n">Final grade 95/110 · thesis on noise and regularization in LDA + KNN (§3).</p>
+            <p class="entry__c" data-i="bsc.c">Probability Theory, Inferential Statistics, Statistical Learning, Linear Algebra, Numerical Methods for Data Analysis, Data Mining and Big Data.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ================= PROJECT INDEX ================= -->
-    <section class="cell wrap" aria-labelledby="idx-h">
-      <p class="cell__in mono" data-n="3"><span class="prompt">In [<span class="n"> </span>]:</span> projects.filter(by=<span class="str">"type"</span>)</p>
-      <div class="cell__out">
-        <div class="idx__top reveal">
-          <h2 id="idx-h" class="h2">More projects</h2>
-          <div class="chips" role="group" aria-label="Filter projects by type">
-            <button type="button" class="chip" aria-pressed="true" data-f="all">all</button>
-            <button type="button" class="chip" aria-pressed="false" data-f="dl">deep learning</button>
-            <button type="button" class="chip" aria-pressed="false" data-f="nlp">nlp</button>
-            <button type="button" class="chip" aria-pressed="false" data-f="ml">machine learning</button>
-            <button type="button" class="chip" aria-pressed="false" data-f="bi">analytics &amp; bi</button>
-            <button type="button" class="chip" aria-pressed="false" data-f="sys">apps &amp; systems</button>
-          </div>
+    <!-- ============ §5 TOOLKIT ============ -->
+    <section class="sec wrap" id="toolkit" aria-labelledby="tk-h">
+      <header class="sec__h">
+        <span class="sec__n mono">§5</span>
+        <h2 id="tk-h" data-i="tk.h">Toolkit, with evidence</h2>
+        <p class="sec__d" data-i="tk.d">No skill bars. Each tool is marked where I actually used it.</p>
+      </header>
+
+      <figure class="fig">
+        <figcaption class="fig__head">
+          <p class="fig__t"><span class="fn mono">Fig. 5.1</span> <span data-i="f51.t">Tools × projects</span></p>
+          <p class="fig__hint mono" data-i="f51.hint">point at a tool or a project</p>
+        </figcaption>
+        <p class="mx-hint mono" data-i="f51.scroll">scroll sideways →</p>
+        <div class="mx-wrap" tabindex="0" aria-label="Tools by project table" data-ia="f51.aria"><table class="mx" id="mx"></table></div>
+      </figure>
+
+      <div class="tk">
+        <div class="tk__c">
+          <h3 class="cv__g mono" data-i="tk.also">Also</h3>
+          <p data-i="tk.also.p">pandas, NumPy, statsmodels, Matplotlib, Seaborn, ggplot2 · ensembles, PCA, clustering (K-Means, HDBSCAN), outlier detection, cross-validation · Transformers, LoRA fine-tuning · SQLite, PostgreSQL · Git, Jupyter, RStudio, Xcode, Figma, CodeCarbon</p>
         </div>
-
-        <div class="idx reveal">
-          <div class="idx__cols mono" aria-hidden="true"><span>#</span><span>project</span><span>stack</span><span>result</span><span></span></div>
-
-          <details class="row" data-t="bi ml">
-            <summary>
-              <span class="row__i mono">01</span>
-              <span class="row__name">Olist e-commerce: delivery, customers &amp; reviews</span>
-              <span class="row__stack mono">PostgreSQL · scikit-learn · Power BI</span>
-              <span class="row__res"><b>2.13×</b> lift</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>
-                End-to-end analysis of ~99,000 orders from the Olist Brazilian marketplace (2016–2018): SQL modelling in PostgreSQL,
-                EDA, customer segmentation, a <strong>bad-review prediction model</strong>, an Excel business case and a four-page Power BI dashboard.
-              </p>
-              <div class="triage">
-                <div class="triage__top">
-                  <p class="triage__q">You can check 200 of these 1,000 orders. Which ones?</p>
-                  <div class="seg" role="group" aria-label="Which orders to check">
-                    <button type="button" class="seg__b" data-mode="random" aria-pressed="true">random 20%</button>
-                    <button type="button" class="seg__b" data-mode="model" aria-pressed="false">model's top 20%</button>
-                  </div>
-                </div>
-                <div class="triage__grid" role="img"></div>
-                <div class="triage__foot">
-                  <p class="triage__legend mono"><span><i class="lg lg--bad"></i>bad review, missed</span><span><i class="lg lg--hit"></i>bad review, caught</span><span><i class="lg lg--chk"></i>checked</span></p>
-                  <p class="triage__out" data-dyn aria-live="polite"></p>
-                </div>
-                <p class="triage__note mono">1 dot ≈ 31 test orders · rates measured on 31,064 unseen orders</p>
-              </div>
-              <p class="row__take mono">↳ checking only the riskiest 20% of orders catches 42.5% of bad reviews, tested on 31,064 unseen orders</p>
-              <p>
-                Late orders are only 8.1% of deliveries but average a <strong>2.57</strong> review score against <strong>4.29</strong> on time.
-                97% of customers buy once, and high-value one-time buyers bring 61.4% of revenue.
-              </p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/olist-customer-analytics" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="dl">
-            <summary>
-              <span class="row__i mono">02</span>
-              <span class="row__name">Image captioning on COCO 2014</span>
-              <span class="row__stack mono">PyTorch · Hugging Face</span>
-              <span class="row__res"><b>36.5</b> BLEU-4</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>
-                Two ways to describe an image in words. I built an <strong>EfficientNetV2-S encoder with a 6-layer Transformer decoder</strong>
-                (29.3M parameters) and compared it with <strong>BLIP fine-tuned with LoRA</strong>, which trains only 1.77M parameters.
-                The demo runs on Hugging Face Spaces.
-              </p>
-              <div class="bars" role="img" aria-label="BLEU-4: BLIP with LoRA 36.5, EfficientNetV2 plus Transformer 9.4">
-                <div class="bars__r"><span class="mono">BLIP + LoRA</span><i style="--v:73%"></i><b>36.5</b></div>
-                <div class="bars__r"><span class="mono">EffNetV2 + Transformer</span><i style="--v:18.8%"></i><b>9.4</b></div>
-              </div>
-              <p class="row__take mono">↳ fine-tuning a pretrained model scored ~4× higher while training 16× fewer parameters</p>
-              <div class="capdemo" id="capdemo">
-                <div class="capdemo__head">
-                  <p class="capdemo__t">Try the model on your own image</p>
-                  <p class="capdemo__status mono" id="cap-status" data-dyn></p>
-                </div>
-                <div class="capdemo__grid">
-                  <label class="drop" id="cap-drop">
-                    <input type="file" id="cap-file" accept="image/*" class="sr-only" />
-                    <img id="cap-prev" alt="" hidden />
-                    <span class="drop__empty" id="cap-empty"><b>Drop an image</b> or click to choose one</span>
-                  </label>
-                  <div class="capdemo__side">
-                    <div class="seg seg--cap" role="group" aria-label="Model">
-                      <button type="button" class="seg__b" data-m="blip" aria-pressed="true">BLIP + LoRA · 36.5</button>
-                      <button type="button" class="seg__b" data-m="custom" aria-pressed="false">EffNetV2 · 9.4</button>
-                    </div>
-                    <div class="capdemo__btns">
-                      <button type="button" class="runbtn" id="cap-run" disabled data-dyn>Run the model</button>
-                      <button type="button" class="linkbtn mono" id="cap-sample">or use my photo</button>
-                    </div>
-                    <div class="capout" aria-live="polite">
-                      <p class="capout__p mono">&gt;&gt;&gt; caption(image)</p>
-                      <p class="capout__text" id="cap-text" data-dyn></p>
-                      <p class="capout__meta mono" id="cap-meta" data-dyn></p>
-                    </div>
-                  </div>
-                </div>
-                <p class="capdemo__note mono">Runs on my Hugging Face Space (free CPU). Your image is sent there only to be captioned.</p>
-              </div>
-              <div class="row__links">
-                <a class="arrow" href="https://huggingface.co/spaces/amin-en/image-captioning-coco" target="_blank" rel="noopener">Live demo</a>
-                <a class="arrow" href="https://github.com/aminentezari/image-captioning-coco2014" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="nlp">
-            <summary>
-              <span class="row__i mono">03</span>
-              <span class="row__name">Financial news sentiment &amp; price direction</span>
-              <span class="row__stack mono">FinBERT · Linux VPS</span>
-              <span class="row__res"><b>Live</b> in production</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>
-                A pipeline that collects financial news, scores its sentiment with <strong>FinBERT</strong> and predicts the
-                direction of the stock price. It is deployed and running on a cloud Linux server, not just in a notebook.
-              </p>
-              <div class="flow mono" aria-label="Pipeline: news, FinBERT sentiment, direction model, prediction">
-                <span>news feed</span><i>→</i><span>FinBERT</span><i>→</i><span>direction model</span><i>→</i><span class="hl">▲ / ▼</span>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="ml">
-            <summary>
-              <span class="row__i mono">04</span>
-              <span class="row__name">Noise vs. regularization in LDA &amp; KNN <small>BSc thesis</small></span>
-              <span class="row__stack mono">Python · MNIST</span>
-              <span class="row__res"><b>97%</b> accuracy</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>
-                How do noise and the regularization parameter interact? I tested LDA and KNN classifiers on MNIST under
-                <strong>5 different noise types</strong> to see how robust each model stays as the data gets dirtier.
-              </p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/lda-knn-noise-robustness" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="ml">
-            <summary>
-              <span class="row__i mono">05</span>
-              <span class="row__name">King County house price prediction</span>
-              <span class="row__stack mono">Python · scikit-learn</span>
-              <span class="row__res">Regression</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>Built and compared regression models with EDA, feature engineering and careful model evaluation.</p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/Machine-learning-house-price" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="bi">
-            <summary>
-              <span class="row__i mono">06</span>
-              <span class="row__name">Global smartphone price analysis</span>
-              <span class="row__stack mono">Python · Power BI</span>
-              <span class="row__res">Dashboard</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>Analysed phone prices by brand and market in Python, then built an interactive Power BI dashboard to explore them.</p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/MobilePrice-Analysis" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="bi">
-            <summary>
-              <span class="row__i mono">07</span>
-              <span class="row__name">YouTube trending videos <small>team · Bicocca</small></span>
-              <span class="row__stack mono">Python · Jupyter</span>
-              <span class="row__res">Engagement</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>University team project: analysed trending-video data to find patterns in audience engagement.</p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/youtube-trending-analysis-bicocca1" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="sys">
-            <summary>
-              <span class="row__i mono">08</span>
-              <span class="row__name">Academy database management system</span>
-              <span class="row__stack mono">SQL · ER design</span>
-              <span class="row__res">10 entities</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>
-                Designed and implemented a relational database for a university academy: people (staff, regular and external students),
-                device loans, lectures and certifications, assignments with feedback, attendance, salaries and company billing.
-                The ER model encodes real business rules, such as returning devices after 2 years and a cap of 5 lectures per certificate.
-              </p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/data-base-management" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="sys">
-            <summary>
-              <span class="row__i mono">09</span>
-              <span class="row__name">big.LITTLE CPU architecture simulation</span>
-              <span class="row__stack mono">JMT · queueing models</span>
-              <span class="row__res">Throughput</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>
-                Simulated a big.LITTLE system (high-performance and energy-efficient cores) with Java Modeling Tools, using
-                hyperexponential and Erlang service times. I compared task-assignment probabilities and measured throughput and
-                response time: performance is best when heavy tasks go to the high-performance cores.
-              </p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/Computer-system-modeling-final" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="row" data-t="sys">
-            <summary>
-              <span class="row__i mono">10</span>
-              <span class="row__name">Flourish: habit tracker that grows a plant <small>Apple Academy</small></span>
-              <span class="row__stack mono">SwiftUI · CoreData</span>
-              <span class="row__res">iOS app</span>
-              <span class="row__plus" aria-hidden="true"></span>
-            </summary>
-            <div class="row__body">
-              <p>
-                An iOS app that turns daily habits into a growing plant: complete tasks and it grows, miss them and it wilts.
-                Designed with ADHD-friendly principles, from user research and a Figma prototype to a SwiftUI and CoreData app on TestFlight.
-              </p>
-              <div class="row__links">
-                <a class="arrow" href="https://github.com/aminentezari/Flourish" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </details>
-
-          <p class="idx__empty mono" hidden>No projects of this type.</p>
-          <p class="idx__foot mono"><span><span id="idx-count">10</span> <span>rows · click a row to expand</span></span><a class="arrow" href="https://github.com/aminentezari?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a></p>
+        <div class="tk__c">
+          <h3 class="cv__g mono" data-i="tk.lang">Languages</h3>
+          <dl class="langs">
+            <div><dt data-i="l.fa">Persian</dt><dd data-i="native">native</dd></div>
+            <div><dt data-i="l.tr">Turkish</dt><dd data-i="native">native</dd></div>
+            <div><dt data-i="l.en">English</dt><dd>C1</dd></div>
+            <div><dt data-i="l.it">Italian</dt><dd data-i="l.it.v">B1 reading, listening and writing · A2 speaking</dd></div>
+          </dl>
+        </div>
+        <div class="tk__c">
+          <h3 class="cv__g mono" data-i="tk.cert">Certificates</h3>
+          <ul class="certs">
+            <li>Foundations: Data, Data, Everywhere <span class="mono dim">Google</span></li>
+            <li>Data Analysis with R Programming <span class="mono dim">Google</span></li>
+            <li>Python Pandas <span class="mono dim">Great Learning</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ================= RESEARCH ================= -->
-    <section class="research" id="research" aria-labelledby="res-h">
-      <div class="cell wrap">
-        <p class="cell__in mono" data-n="4"><span class="prompt">In [<span class="n"> </span>]:</span> research.head()</p>
-        <div class="cell__out">
-          <h2 id="res-h" class="h2 reveal">Research, papers &amp; open source</h2>
-
-          <div class="res">
-            <article class="res__card res__card--wide reveal">
-              <p class="eyebrow mono">arXiv preprint · Nov 2026 · cs.LG · stat.CO · sole author</p>
-              <h3>Fast and Memory-Light Evaluation of Density-Based Clusterings with the DISCO Index in R</h3>
-              <div class="paper">
-                <div class="paper__text">
-                  <p>
-                    DISCO scores density-based clusterings, including their noise points, but a direct implementation keeps
-                    several <strong>n × n</strong> distance matrices in memory. I showed that everything DISCO needs can be read from the
-                    <strong>single-linkage merge tree of the mutual-reachability minimum spanning tree</strong>. The scores stay exact,
-                    memory becomes <strong>linear in n</strong>, and the method ships in discoCVI 0.2.0 on CRAN.
-                  </p>
-                  <p class="mem mono" aria-label="Memory complexity reduced from n squared to n">memory <span class="mem__old">O(n²)</span><i>→</i><span class="mem__new">O(n)</span></p>
-                  <div class="memcalc">
-                    <div class="memcalc__top">
-                      <label class="mono" for="mem-n">Drag to see why O(n²) hurts</label>
-                      <output class="memcalc__n mono" id="mem-nv" for="mem-n" data-dyn></output>
-                    </div>
-                    <input type="range" id="mem-n" min="0" max="1000" value="620" />
-                    <div class="mb mb--sq"><span class="mono">one n × n distance matrix</span><span class="mb__t"><i></i><em class="mb__ram" aria-hidden="true"></em></span><b id="mem-sq" data-dyn></b></div>
-                    <div class="mb mb--lin"><span class="mono">n values (linear)</span><span class="mb__t"><i></i><em class="mb__ram" aria-hidden="true"></em></span><b id="mem-lin" data-dyn></b></div>
-                    <p class="memcalc__key mono"><i aria-hidden="true"></i>16 GB laptop RAM</p>
-                    <p class="memcalc__warn mono" id="mem-warn" data-dyn aria-live="polite"></p>
-                  </div>
-                  <p class="cite mono">Entezari A. (2026). arXiv:2611.25114 [cs.LG] · 12 pages, 4 figures</p>
-                  <div class="row__links">
-                    <a class="arrow arrow--light" href="https://arxiv.org/abs/2611.25114" target="_blank" rel="noopener">Read on arXiv</a>
-                    <a class="arrow arrow--light" href="https://arxiv.org/pdf/2611.25114" target="_blank" rel="noopener">PDF</a>
-                  </div>
-                </div>
-                <dl class="pstats">
-                  <div><dt class="mono">vs previous version</dt><dd>23–138<small>×</small></dd><span class="mono">faster · 500–4,000 points</span></div>
-                  <div><dt class="mono">vs Python reference</dt><dd>3–9<small>×</small></dd><span class="mono">faster · 500–8,000 points</span></div>
-                  <div><dt class="mono">100,000 points</dt><dd>~50<small>s</small></dd><span class="mono">under 200 MB of memory</span></div>
-                  <div><dt class="mono">exactness</dt><dd>3·10<sup>−13</sup></dd><span class="mono">max gap to the Python reference</span></div>
-                </dl>
-              </div>
-            </article>
-
-            <article class="res__card res__card--wide play reveal">
-              <div class="play__grid">
-                <div class="play__text">
-                  <p class="eyebrow mono">try it · density-based clustering (DBSCAN) · runs in your browser</p>
-                  <h3>Make some clusters, and some noise.</h3>
-                  <p>Click on the canvas to drop a group of points, or drag to paint. A point with enough neighbours inside the radius ε grows a cluster; points left alone stay noise. Clusterings like this one, noise included, are exactly what DISCO scores.</p>
-                  <div class="ctl">
-                    <div class="ctl__r">
-                      <label class="mono" for="eps">radius ε</label>
-                      <input type="range" id="eps" min="12" max="60" value="26" />
-                      <output class="mono" id="eps-v" for="eps" data-dyn></output>
-                    </div>
-                    <div class="ctl__r">
-                      <label class="mono" for="minpts">min points</label>
-                      <input type="range" id="minpts" min="2" max="12" value="5" />
-                      <output class="mono" id="minpts-v" for="minpts" data-dyn></output>
-                    </div>
-                  </div>
-                  <div class="play__btns">
-                    <button type="button" class="pbtn" id="play-new">new data</button>
-                    <button type="button" class="pbtn" id="play-clear">clear</button>
-                  </div>
-                </div>
-                <div class="play__box">
-                  <canvas id="play" role="img" data-cursor="add"></canvas>
-                  <p class="play__stat mono" id="play-stat" data-dyn aria-live="polite"></p>
-                </div>
-              </div>
-            </article>
-
-            <article class="res__card reveal">
-              <p class="eyebrow mono">2026 → now · with Prof. Davide Chicco, University of Toronto</p>
-              <h3>What does it cost the planet to validate a clustering?</h3>
-              <p>
-                Clustering results are checked with validation scores, but what those scores cost to compute is rarely measured.
-                I benchmark five density-based scores for <strong>energy (Wh)</strong>, <strong>carbon footprint (gCO₂eq)</strong>
-                and <strong>runtime</strong> with CodeCarbon, applying HDBSCAN to biomedical datasets. We are co-authoring
-                a paper with green-computing recommendations.
-              </p>
-              <div class="rig" aria-label="Benchmark setup: five validation scores measured with CodeCarbon">
-                <div class="rig__in mono">
-                  <span>DISCO</span><span>DBCV</span><span>DCSI</span><span>CDbw</span><span>AUCC</span>
-                </div>
-                <div class="rig__mid mono"><i></i>CodeCarbon<i></i></div>
-                <div class="rig__out mono">
-                  <span>Wh</span><span>gCO₂eq</span><span>seconds</span>
-                </div>
-              </div>
-              <a class="arrow arrow--light" href="https://github.com/aminentezari/Green-computing-research" target="_blank" rel="noopener">Research code</a>
-            </article>
-
-            <article class="res__card reveal">
-              <p class="eyebrow mono">2025 · R package · CRAN</p>
-              <h3>discoCVI</h3>
-              <pre class="code mono" aria-label="R code"><span class="dim">&gt;</span> install.packages(<span class="s">"discoCVI"</span>)
-<span class="dim">&gt;</span> library(discoCVI)
-<span class="dim"># DISCO: internal evaluation of</span>
-<span class="dim"># density-based clusterings</span></pre>
-              <p>
-                I implemented the <strong>DISCO</strong> metric for internal clustering evaluation in R, validated it on
-                <strong>8 benchmark datasets</strong>, and <strong>found and fixed 3 implementation bugs</strong>. I'm co-author and maintainer; version 0.2.0 implements the fast method from my preprint.
-              </p>
-              <p class="cite mono">Entezari A., Chicco D., Beer A., Krieger L., Weber P. (2025).<br />doi:10.32614/CRAN.package.discoCVI</p>
-              <div class="row__links">
-                <a class="arrow arrow--light" href="https://doi.org/10.32614/CRAN.package.discoCVI" target="_blank" rel="noopener">CRAN</a>
-                <a class="arrow arrow--light" href="https://github.com/aminentezari/discoCVI" target="_blank" rel="noopener">GitHub</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TIMELINE ================= -->
-    <section class="cell wrap" id="timeline" aria-labelledby="tl-h">
-      <p class="cell__in mono" data-n="5"><span class="prompt">In [<span class="n"> </span>]:</span> timeline.plot(kind=<span class="str">"gantt"</span>)</p>
-      <div class="cell__out">
-        <h2 id="tl-h" class="h2 reveal">Where I've been, on one axis.</h2>
-
-        <figure class="gantt reveal" aria-label="Timeline of education and experience from 2021 to 2027">
-          <div class="gantt__axis mono" aria-hidden="true">
-            <div class="gantt__years"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
-          </div>
-          <ol class="gantt__rows">
-            <li class="g" data-s="2021-09" data-e="2025-07" data-k="edu">
-              <div class="g__label"><b>BSc Data Analytics (Statistics)</b><span>Univ. della Campania L. Vanvitelli · GPA 3.45/4</span></div>
-              <div class="g__track"><i class="g__bar"></i></div>
-              <span class="g__when mono">2021 – 2025</span>
-            </li>
-            <li class="g" data-s="2023-09" data-e="2024-05" data-k="work" data-r="apple">
-              <div class="g__label"><b>Student Developer</b><span>Apple Developer Academy · Naples</span></div>
-              <div class="g__track"><i class="g__bar"></i></div>
-              <span class="g__when mono">09/23 – 05/24</span>
-            </li>
-            <li class="g" data-s="2024-07" data-e="2025-01" data-k="work" data-r="kft">
-              <div class="g__label"><b>Data Analysis Intern</b><span>KFT, Kavian Steel Trading · Tabriz</span></div>
-              <div class="g__track"><i class="g__bar"></i></div>
-              <span class="g__when mono">07/24 – 01/25</span>
-            </li>
-            <li class="g" data-s="2025-09" data-e="2027-09" data-k="edu" data-r="msc">
-              <div class="g__label"><b>MSc Data Science</b><span>Univ. of Milano-Bicocca · avg 28.5/30</span></div>
-              <div class="g__track"><i class="g__bar"></i></div>
-              <span class="g__when mono">09/25 – 09/27</span>
-            </li>
-            <li class="g" data-s="2026-05" data-e="now" data-k="res">
-              <div class="g__label"><b>Research Collaborator</b><span>with Prof. D. Chicco · green computing</span></div>
-              <div class="g__track"><i class="g__bar"></i></div>
-              <span class="g__when mono">05/26 – now</span>
-            </li>
-            <li class="g" data-s="2027-04" data-e="2027-09" data-k="edu">
-              <div class="g__label"><b>Erasmus exchange</b><span>University of Hamburg</span></div>
-              <div class="g__track"><i class="g__bar"></i></div>
-              <span class="g__when mono">summer 2027</span>
-            </li>
-          </ol>
-          <div class="gantt__today" aria-hidden="true"><span class="mono">today</span></div>
-          <div class="gantt__scrub" aria-hidden="true" data-dyn><span class="mono"></span></div>
-          <figcaption class="gantt__legend mono">
-            <span><i class="k k--edu"></i>education</span>
-            <span><i class="k k--work"></i>work</span>
-            <span><i class="k k--res"></i>research</span>
-            <span><i class="k k--plan"></i>planned</span>
-            <span class="gantt__hint">↔ point at the chart to travel in time</span>
-          </figcaption>
-        </figure>
-
-        <div class="roles">
-          <article class="role reveal" data-r="kft">
-            <p class="eyebrow mono">07/2024 – 01/2025 · Tabriz, Iran</p>
-            <h3>Data Collection, Cleaning &amp; Analysis Intern</h3>
-            <p class="role__org">KFT, Kavian Steel Trading</p>
-            <ul>
-              <li>Tracked daily steel prices and prepared the <strong>weekly sales reports</strong> for management.</li>
-              <li>Collected, validated and cleaned sales and inventory data to keep analysis trustworthy.</li>
-              <li>Ran EDA to spot trends, patterns and anomalies for operational decisions.</li>
-              <li>Built <strong>automated ETL reporting workflows</strong> that cut manual work and made deliverables consistent.</li>
-              <li>Prepared dashboards and summaries for non-technical stakeholders.</li>
-            </ul>
-          </article>
-          <article class="role reveal" data-r="apple">
-            <p class="eyebrow mono">09/2023 – 05/2024 · Naples, Italy</p>
-            <h3>Student Developer</h3>
-            <p class="role__org">Apple Developer Academy</p>
-            <ul>
-              <li>Ran user-needs research and turned the findings into app requirements.</li>
-              <li>Built Swift apps in <strong>international, cross-functional agile teams</strong> with designers and developers.</li>
-              <li>Worked with iterative code reviews, Git and GitHub.</li>
-            </ul>
-          </article>
-          <article class="role reveal" data-r="msc">
-            <p class="eyebrow mono">09/2025 – 09/2027 (expected) · Milan</p>
-            <h3>MSc Data Science</h3>
-            <p class="role__org">University of Milano-Bicocca · avg 28.5/30</p>
-            <ul>
-              <li>Machine Learning &amp; Decision Models, Foundations of Deep Learning.</li>
-              <li>Data Management &amp; Visualization, Data Science Lab.</li>
-              <li>Erasmus exchange at the University of Hamburg, summer 2027.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SKILLS ================= -->
-    <section class="cell wrap" id="skills" aria-labelledby="sk-h">
-      <p class="cell__in mono" data-n="6"><span class="prompt">In [<span class="n"> </span>]:</span> skills.groupby(<span class="str">"area"</span>)</p>
-      <div class="cell__out">
-        <h2 id="sk-h" class="h2 reveal">Toolkit</h2>
-
-        <div class="sk">
-          <div class="sk__g reveal"><h3 class="mono">programming</h3><p>Python · R · SQL · T-SQL · MATLAB · Swift <span class="dim">(basic)</span></p></div>
-          <div class="sk__g reveal"><h3 class="mono">analysis</h3><p>Data collection · cleaning · EDA · statistics · visualization · ETL · data quality · reporting</p></div>
-          <div class="sk__g reveal"><h3 class="mono">machine_learning</h3><p>Classification · regression · clustering (K-Means, HDBSCAN) · feature engineering · tuning · evaluation</p></div>
-          <div class="sk__g reveal"><h3 class="mono">deep_learning_nlp</h3><p>PyTorch · Transformers · EfficientNetV2 · BLIP · LoRA fine-tuning · FinBERT · Hugging Face</p></div>
-          <div class="sk__g reveal"><h3 class="mono">bi_reporting</h3><p>Power BI · advanced Excel (pivot tables, formulas) · dashboards · KPI reporting</p></div>
-          <div class="sk__g reveal"><h3 class="mono">tools</h3><p>pandas · NumPy · scikit-learn · hdbscan · CodeCarbon · Git/GitHub · Jupyter · RStudio · Linux VPS deployment</p></div>
-        </div>
-
-        <div class="extra">
-          <div class="langs reveal">
-            <h3 class="mono">languages <span class="dim">· CEFR</span></h3>
-            <div class="cefr mono" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span><span>native</span></div>
-            <ul>
-              <li><b>Persian</b><span class="lvl" style="--l:7" aria-label="native"></span></li>
-              <li><b>Turkish</b><span class="lvl" style="--l:7" aria-label="native"></span></li>
-              <li><b>English</b><span class="lvl" style="--l:5" aria-label="C1"></span></li>
-              <li><b>Italian</b><span class="lvl" style="--l:3" aria-label="B1 reading and writing, A2 speaking"></span><small class="mono">B1 read/write · A2 speaking</small></li>
-            </ul>
-          </div>
-          <div class="awards reveal">
-            <h3 class="mono">certificates</h3>
-            <ul>
-              <li><span class="medal" aria-hidden="true">01</span><div><b>Google: Data Analysis with R Programming</b></div></li>
-              <li><span class="medal" aria-hidden="true">02</span><div><b>Google: Foundations: Data, Data, Everywhere</b></div></li>
-              <li><span class="medal" aria-hidden="true">03</span><div><b>Python Pandas certification</b></div></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CONTACT ================= -->
+    <!-- ============ §6 CONTACT ============ -->
     <section class="contact" id="contact" aria-labelledby="ct-h">
       <div class="wrap">
-        <p class="cell__in cell__in--light mono" data-n="7"><span class="prompt">In [<span class="n"> </span>]:</span> amin.contact()</p>
-        <h2 id="ct-h" class="contact__h reveal">Have data that needs<br /><em>a clear answer?</em></h2>
-        <p class="contact__p reveal">I'm looking for curricular internships and junior roles as a Data Analyst, Data Scientist or ML Engineer in Milan, hybrid or remote.</p>
-        <div class="contact__mail reveal">
+        <span class="sec__n mono">§6</span>
+        <h2 id="ct-h" class="contact__h" data-i="ct.h">Have a dataset and a question? <em>Write to me.</em></h2>
+        <p class="contact__p" data-i="ct.p">I'm available now for internships (stage), part-time and full-time junior roles in data science and data analysis, in Milan, hybrid or remote.</p>
+        <div class="contact__mail">
           <a href="mailto:amin_entezari@outlook.com" class="mail">amin_entezari@outlook.com</a>
-          <button type="button" class="copy mono" id="copy" data-email="amin_entezari@outlook.com">copy</button>
+          <button type="button" class="btn btn--line btn--sm" id="copy" data-email="amin_entezari@outlook.com" data-dyn>copy</button>
         </div>
-        <ul class="links reveal">
-          <li><a href="https://www.linkedin.com/in/amin-entezari-50153a250" target="_blank" rel="noopener"><span class="mono">in/</span>LinkedIn</a></li>
-          <li><a href="https://github.com/aminentezari" target="_blank" rel="noopener"><span class="mono">gh/</span>GitHub</a></li>
-          <li><a href="https://arxiv.org/abs/2611.25114" target="_blank" rel="noopener"><span class="mono">arXiv/</span>Preprint</a></li>
-          <li><a href="cv.pdf" download="Amin_Entezari_CV.pdf"><span class="mono">pdf/</span>CV</a></li>
+        <ul class="contact__links">
+          <li><a class="u" href="https://www.linkedin.com/in/amin-entezari-50153a250" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="u" href="https://github.com/aminentezari" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="u" href="https://huggingface.co/amin-en" target="_blank" rel="noopener">Hugging Face</a></li>
+          <li><a class="u" href="https://arxiv.org/abs/2611.25114" target="_blank" rel="noopener">arXiv</a></li>
+          <li><a class="u" href="cv.pdf" download="Amin_Entezari_CV.pdf" data-i="cv.pdf">CV (PDF)</a></li>
         </ul>
-        <p class="out mono">Out[7]: <span>'Based in Milan · usually reachable by email'</span></p>
         <p class="toast mono" id="toast" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
 
-  <footer class="foot wrap mono">
-    <span>© <span id="yr">2026</span> Amin Entezari</span>
-    <span class="foot__keys"><kbd>⇧</kbd> + <kbd>↵</kbd> <span>run the next cell</span></span>
-    <span class="dim">Kernel: handwritten HTML · CSS · JS <span class="idle">● idle</span></span>
-    <a href="#top">↑ back to top</a>
+  <footer class="colophon wrap">
+    <p>© <span id="yr">2026</span> Amin Entezari</p>
+    <p data-i="colophon">Set in Newsreader and IBM Plex. Plain HTML, CSS and JavaScript, no templates. Every chart is drawn from my own project data.</p>
+    <a class="u" href="#top" data-i="totop">Back to top ↑</a>
   </footer>
 
   <script src="i18n.js" defer></script>
