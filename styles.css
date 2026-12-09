@@ -4,14 +4,14 @@
    ============================================================ */
 
 :root {
-  --paper: #f3eee3;
-  --paper-2: #ebe4d5;
-  --card: #fbf8f1;
+  --paper: #ffffff;
+  --paper-2: #f2f3f5;
+  --card: #f8f9fb;
   --ink: #0f1522;
   --ink-2: #353d4f;
   --muted: #5b6272;
-  --line: #d9cfbb;
-  --line-2: #c9bda5;
+  --line: #e2e4e9;
+  --line-2: #cdd1d8;
 
   --cobalt: #2146d0;
   --cobalt-deep: #142d8f;
