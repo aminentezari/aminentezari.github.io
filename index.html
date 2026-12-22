@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Amin Entezari · Data Scientist, Milan</title>
-  <meta name="description" content="Amin Entezari: Data Scientist and Data Analyst in Milan. MSc Data Science at Milano-Bicocca, co-author of the discoCVI R package on CRAN. Supply chain, e-commerce, deep learning and clustering research, with interactive results." />
+  <meta name="description" content="Amin Entezari: Data Scientist and Machine Learning Engineer in Milan. MSc Data Science at Milano-Bicocca, co-author of the discoCVI R package on CRAN. Supply chain, e-commerce, deep learning and clustering research, with interactive results." />
   <link rel="canonical" href="https://aminentezari.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Amin Entezari" />
@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7f495eb" />
+  <link rel="stylesheet" href="styles.css?v=20261223" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -71,7 +71,7 @@
     <section class="intro wrap" aria-labelledby="name">
       <div class="intro__grid">
         <div class="intro__main">
-          <p class="kicker mono" data-i="kicker">Data Scientist / Data Analyst · Milan, Italy</p>
+          <p class="kicker mono" data-i="kicker">Data Scientist / Machine Learning Engineer · Milan, Italy</p>
           <h1 class="intro__name" id="name"><span class="ln"><span>Amin</span></span> <span class="ln"><span>Entezari</span></span></h1>
           <p class="lede" data-i="lede">I find the real question inside messy data, answer it with the simplest model that works, and explain the result so people can act on it.</p>
 
@@ -119,7 +119,7 @@
           <button type="button" class="tog" data-tool="PyTorch" aria-pressed="false">PyTorch</button>
           <button type="button" class="tog" data-tool="Swift" aria-pressed="false">Swift</button>
         </div>
-        <div class="life" id="life" data-cursor="cross" role="img" aria-label="Timeline from 2021 to 2027: a BSc in Data Analytics 2021–2025, Apple Developer Academy 2023–2024, Sales Data Analyst at KFT 2024–2025, MSc Data Science 2025–2027, discoCVI on CRAN since 2025, green-computing research since 2026, and eleven projects." data-ia="fig1.aria"></div>
+        <div class="life" id="life" data-cursor="cross" role="img" aria-label="Timeline from 2021 to 2027: a BSc in Data Analytics 2021–2025, Apple Developer Academy 2023–2024, Machine Learning Engineer Intern at Shirin Asal Food Industrial Group 2024–2025, MSc Data Science 2025–2027, discoCVI on CRAN since 2025, green-computing research since 2026, and twelve projects." data-ia="fig1.aria"></div>
         <p class="life__read mono" id="life-read" data-dyn aria-live="polite"></p>
         <p class="fig__src mono" data-i="fig1.src">Bars are degrees and roles, dots are projects and papers. Source: my CV and GitHub.</p>
       </figure>
@@ -338,8 +338,25 @@
             <button type="button" class="tog" data-f="bi" aria-pressed="false" data-i="pr.bi">analytics &amp; BI</button>
             <button type="button" class="tog" data-f="sys" aria-pressed="false" data-i="pr.sys">systems &amp; apps</button>
           </div>
-          <p class="idx__count mono"><span id="idx-count">7</span> <span data-i="pr.rows">projects</span></p>
+          <p class="idx__count mono"><span id="idx-count">8</span> <span data-i="pr.rows">projects</span></p>
         </div>
+
+        <details class="row" data-t="ml" id="p-signals">
+          <summary>
+            <span class="row__y mono">2026</span>
+            <span class="row__name" data-i="p0.n">Automated ML pipeline for market signals</span>
+            <span class="row__stack mono">LightGBM · XGBoost · GitHub Actions</span>
+            <span class="row__res"><b>4</b> <span class="mono" data-i="p0.r">models</span></span>
+            <span class="row__x" aria-hidden="true"></span>
+          </summary>
+          <div class="row__body">
+            <div class="row__text">
+              <p data-i="p0.p1">An end-to-end pipeline on GitHub Actions for gold and EUR/USD: hourly runs, monthly model retraining and validation, Telegram alerts and automatic deployment of a dashboard to Cloudflare Pages.</p>
+              <p data-i="p0.p2">An ensemble of 4 models (LightGBM, XGBoost, HistGradientBoosting, MLP) with calibrated probabilities and time-series cross-validation. I found and fixed 2 look-ahead data leaks and added walk-forward testing, so only a model that is profitable after trading costs and beats random trades can send alerts.</p>
+              <p class="mono row__note" data-i="p0.priv">Private repository.</p>
+            </div>
+          </div>
+        </details>
 
         <details class="row" data-t="ml" id="p-house">
           <summary>
@@ -486,15 +503,15 @@
 
       <div class="cv">
         <h3 class="cv__g mono" data-i="path.work">Experience</h3>
-        <article class="entry" id="e-kft">
-          <p class="entry__when mono">07/2024 – 01/2025<br /><span data-i="tabriz">Tabriz, Iran</span></p>
+        <article class="entry" id="e-shirin">
+          <p class="entry__when mono">05/2024 – 09/2025<br /><span data-i="tabriz">Tabriz, Iran (remote)</span></p>
           <div>
-            <h4 class="entry__h">Sales Data Analyst <span class="entry__org">KFT, Kavian Steel Trading</span></h4>
+            <h4 class="entry__h">Machine Learning Engineer Intern <span class="entry__org">Shirin Asal Food Industrial Group</span></h4>
             <ul>
-              <li data-i="kft.1">Tracked daily market prices of steel products (rebar, wire rod and steel beams, in several sizes) against competitors, to keep warehouse and factory price lists up to date.</li>
-              <li data-i="kft.2">Collected and cleaned sales data in Excel, fixing errors, duplicates and missing values before analysis.</li>
-              <li data-i="kft.3">Analysed sales by product type and size with pivot tables, using conditional formatting to highlight price changes.</li>
-              <li data-i="kft.4">Built a reusable weekly report template in Excel, with charts on price trends and sales, used every week to report to management.</li>
+              <li data-i="sa.1">Developed and evaluated machine learning models for sales forecasting and demand prediction, using historical sales and transactional data.</li>
+              <li data-i="sa.2">Did the data preprocessing, feature engineering and exploratory analysis, and implemented the predictive models in Python and scikit-learn to support business forecasts and operational decisions.</li>
+              <li data-i="sa.3">Applied clustering to segment customers by purchasing behaviour and find product consumption patterns.</li>
+              <li data-i="sa.4">Analysed production and operational data to find inefficiencies and detect anomalies, and worked with data analysts and business stakeholders to turn their requirements into machine learning solutions.</li>
             </ul>
           </div>
         </article>
@@ -600,8 +617,8 @@
     <a class="u" href="#top" data-i="totop">Back to top ↑</a>
   </footer>
 
-  <script src="i18n.js?v=7f495eb" defer></script>
-  <script src="script.js?v=7f495eb" defer></script>
-  <script src="interactive.js?v=7f495eb" defer></script>
+  <script src="i18n.js?v=20261223" defer></script>
+  <script src="script.js?v=20261223" defer></script>
+  <script src="interactive.js?v=20261223" defer></script>
 </body>
 </html>
